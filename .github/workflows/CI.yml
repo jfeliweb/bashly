@@ -10,10 +10,14 @@ on:
 # Building, linting and unit tests never connect to these services, so non-secret
 # placeholders are enough. Keep this list in sync with the required keys in Env.ts.
 # Steps that need real services (E2E) override the relevant keys from secrets.
+# The app URLs match Playwright's baseURL (http://localhost:3000): NEXT_PUBLIC_APP_URL is
+# baked into the browser auth client at build time, so a different host would put the
+# sign-in cookie on the wrong origin.
 env:
   DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
   BETTER_AUTH_SECRET: ci-build-placeholder-secret
-  BETTER_AUTH_URL: http://127.0.0.1:3000
+  BETTER_AUTH_URL: http://localhost:3000
+  NEXT_PUBLIC_APP_URL: http://localhost:3000
   GOOGLE_CLIENT_ID: ci-placeholder
   GOOGLE_CLIENT_SECRET: ci-placeholder
   RESEND_API_KEY: re_ci_placeholder
@@ -119,18 +123,17 @@ jobs:
         working-directory: apps/web
         env:
           DATABASE_URL: ${{ secrets.E2E_DATABASE_URL }}
-          BETTER_AUTH_URL: http://localhost:3000
           E2E_TEST_USER_EMAIL: ${{ secrets.E2E_TEST_USER_EMAIL }}
           E2E_TEST_USER_PASSWORD: ${{ secrets.E2E_TEST_USER_PASSWORD }}
           TEST_EVENT_SLUG: ${{ secrets.TEST_EVENT_SLUG }}
 
       - name: Run E2E tests
-        if: env.RUN_E2E == 'true'
+        # Run even if the a11y step failed, so both results are visible.
+        if: ${{ !cancelled() && env.RUN_E2E == 'true' }}
         run: npx percy exec -- npm run test:e2e
         working-directory: apps/web
         env:
           DATABASE_URL: ${{ secrets.E2E_DATABASE_URL }}
-          BETTER_AUTH_URL: http://localhost:3000
           E2E_TEST_USER_EMAIL: ${{ secrets.E2E_TEST_USER_EMAIL }}
           E2E_TEST_USER_PASSWORD: ${{ secrets.E2E_TEST_USER_PASSWORD }}
           TEST_EVENT_SLUG: ${{ secrets.TEST_EVENT_SLUG }}
