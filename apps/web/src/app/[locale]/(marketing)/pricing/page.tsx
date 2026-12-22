@@ -1,7 +1,7 @@
 import { Check, X } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
@@ -210,10 +210,10 @@ const allFeatures: FeatureConfig[] = [
 ];
 
 export async function generateMetadata(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: (await props.params).locale,
     namespace: 'PricingPage',
   });
 
@@ -223,8 +223,8 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function PricingPage(props: { params: { locale: string } }) {
-  unstable_setRequestLocale(props.params.locale);
+export default async function PricingPage(props: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await props.params).locale);
   const t = await getTranslations('PricingPage');
 
   return (

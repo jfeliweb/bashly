@@ -34,3 +34,6 @@ Sentry.init({
 if (process.env.NODE_ENV === 'development') {
   Spotlight.init();
 }
+
+// Instruments client-side navigations for Sentry performance tracing.
+export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

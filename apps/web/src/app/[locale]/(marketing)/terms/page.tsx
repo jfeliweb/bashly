@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
 export async function generateMetadata(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: (await props.params).locale,
     namespace: 'TermsPage',
   });
   return {
@@ -17,8 +17,8 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function TermsPage(props: { params: { locale: string } }) {
-  unstable_setRequestLocale(props.params.locale);
+export default async function TermsPage(props: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await props.params).locale);
   const t = await getTranslations('TermsPage');
   const lastUpdated = new Date().toLocaleDateString('en-US', {
     month: 'long',

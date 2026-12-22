@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
 export async function generateMetadata(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: (await props.params).locale,
     namespace: 'About',
   });
   return {
@@ -16,8 +16,8 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function AboutPage(props: { params: { locale: string } }) {
-  unstable_setRequestLocale(props.params.locale);
+export default async function AboutPage(props: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await props.params).locale);
   const t = await getTranslations('About');
 
   return (

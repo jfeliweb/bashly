@@ -35,3 +35,6 @@ export async function register() {
     });
   }
 }
+
+// Reports errors thrown in Server Components, route handlers and middleware.
+export const onRequestError = Sentry.captureRequestError;

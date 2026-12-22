@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { CTASection } from '@/features/landing/CTASection';
 import { EventShowcase } from '@/features/landing/EventShowcase';
@@ -9,10 +9,10 @@ import { HowItWorks } from '@/features/landing/HowItWorks';
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
 export async function generateMetadata(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: (await props.params).locale,
     namespace: 'Index',
   });
 
@@ -31,8 +31,8 @@ export async function generateMetadata(props: {
   };
 }
 
-const IndexPage = async (props: { params: { locale: string } }) => {
-  unstable_setRequestLocale(props.params.locale);
+const IndexPage = async (props: { params: Promise<{ locale: string }> }) => {
+  setRequestLocale((await props.params).locale);
 
   return (
     <BaseTemplate>

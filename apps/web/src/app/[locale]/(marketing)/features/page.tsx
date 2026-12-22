@@ -11,7 +11,8 @@ import {
   Zap,
 } from 'lucide-react';
 import type { Metadata } from 'next';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
@@ -54,10 +55,10 @@ const FEATURE_ORDER: FeatureId[] = [
 ];
 
 export async function generateMetadata(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: (await props.params).locale,
     namespace: 'FeaturesPage',
   });
   return {
@@ -67,9 +68,9 @@ export async function generateMetadata(props: {
 }
 
 export default async function FeaturesPage(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  unstable_setRequestLocale(props.params.locale);
+  setRequestLocale((await props.params).locale);
   const t = await getTranslations('FeaturesPage');
 
   return (
@@ -168,12 +169,12 @@ export default async function FeaturesPage(props: {
                 {t('cta_description')}
               </p>
               <div className="mt-8">
-                <a
+                <Link
                   href="/sign-up"
                   className="focus:outline-3 focus:outline-offset-3 inline-flex min-h-[44px] items-center justify-center rounded-full bg-fern-500 px-8 py-3 text-base font-semibold text-cerulean-950 shadow-sm hover:bg-fern-600 focus:outline focus:outline-[var(--focus-ring)]"
                 >
                   {t('cta_button')}
-                </a>
+                </Link>
               </div>
             </div>
           </div>
