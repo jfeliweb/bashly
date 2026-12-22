@@ -29,12 +29,14 @@ export function CardHeader({ className, ...props }: CardHeaderProps) {
 
 type CardTitleProps = React.HTMLAttributes<HTMLHeadingElement>;
 
-export function CardTitle({ className, ...props }: CardTitleProps) {
+export function CardTitle({ className, children, ...props }: CardTitleProps) {
   return (
     <h3
       className={cn('text-lg font-semibold leading-none tracking-tight', className)}
       {...props}
-    />
+    >
+      {children}
+    </h3>
   );
 }
 
