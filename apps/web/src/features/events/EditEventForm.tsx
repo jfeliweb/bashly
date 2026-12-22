@@ -66,11 +66,13 @@ const editFormSchema = createEventSchema
     contact_phone_visible: z.enum(['always', 'after_rsvp']).optional(),
   });
 
-type EditEventFormValues = z.infer<typeof editFormSchema>;
+// Form fields hold the schema's input type; handleSubmit receives the parsed output.
+type EditEventFormInput = z.input<typeof editFormSchema>;
+type EditEventFormValues = z.output<typeof editFormSchema>;
 
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
-export type EditEventFormDefaults = EditEventFormValues & {
+export type EditEventFormDefaults = EditEventFormInput & {
   event_date_iso?: string;
   event_end_iso?: string;
 };
@@ -132,7 +134,7 @@ export function EditEventForm({ eventId, defaultValues }: EditEventFormProps) {
   const [coverError, setCoverError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const formDefaults = useMemo<EditEventFormValues>(() => {
+  const formDefaults = useMemo<EditEventFormInput>(() => {
     const { event_date_iso: _eventDateIso, event_end_iso: _eventEndIso, ...restDefaults } = defaultValues;
     const localDateTimeDefaults = splitDateTimeToLocalInputs(defaultValues.event_date_iso);
     const localEndDateTimeDefaults = splitDateTimeToLocalInputs(defaultValues.event_end_iso);
@@ -150,7 +152,7 @@ export function EditEventForm({ eventId, defaultValues }: EditEventFormProps) {
     };
   }, [defaultValues]);
 
-  const form = useForm<EditEventFormValues>({
+  const form = useForm<EditEventFormInput, unknown, EditEventFormValues>({
     resolver: zodResolver(editFormSchema),
     defaultValues: formDefaults,
   });

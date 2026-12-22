@@ -1,4 +1,4 @@
-import { registryLinkSchema } from '@saas/validators';
+import { updateRegistryLinkSchema } from '@saas/validators';
 import { and, eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import type { NextRequest } from 'next/server';
@@ -43,7 +43,7 @@ export async function PATCH(
   }
 
   const body = await req.json();
-  const parsed = registryLinkSchema.partial().safeParse(body);
+  const parsed = updateRegistryLinkSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'Validation failed', code: 'VALIDATION_ERROR' },

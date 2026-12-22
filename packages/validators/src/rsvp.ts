@@ -15,3 +15,5 @@ export const rsvpSchema = z.object({
 });
 
 export type RsvpInput = z.infer<typeof rsvpSchema>;
+/** Raw form values before parsing (e.g. `plus_ones` may still be '' and `status` may be unset). */
+export type RsvpFormInput = z.input<typeof rsvpSchema>;
