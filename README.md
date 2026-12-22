@@ -336,8 +336,11 @@ Guest RSVP and song request endpoints are unauthenticated — they use the event
 ### Unit tests (Vitest)
 
 ```bash
-npm run test --filter=@saas/web
+npm run test -w @saas/web                 # All unit tests
+npm run test -w @saas/web -- --coverage   # With coverage (apps/web/coverage)
 ```
+
+Vitest 5 runs two projects (see `apps/web/vitest.config.mts`): `unit` runs `*.test.ts` files in Node, and `ui` runs `*.test.tsx` files and hook tests in jsdom.
 
 ### E2E tests (Playwright)
 
@@ -373,7 +376,7 @@ GitHub Actions (`.github/workflows/CI.yml`) runs on every push to `main` and eve
 
 | Job | Steps |
 |---|---|
-| **build** | `npm ci` → `npm run build` (Node 20 + 22.6 matrix) |
+| **build** | `npm ci` → `npm run build` (Node 22 + 24 matrix) |
 | **test** | Commitlint → ESLint → TypeScript → Vitest + coverage → Storybook tests → a11y tests → E2E tests (Percy) |
 | **synchronize-with-crowdin** | Upload/download translations (PR only) |
 
