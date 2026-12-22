@@ -10,11 +10,11 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 
 | Layer | Technology |
 |---|---|
-| Web framework | Next.js 14 (App Router) |
+| Web framework | Next.js 15 (App Router) · React 18 |
 | Mobile | Expo 52 + Expo Router |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v3 + shadcn/ui (web) · NativeWind v4 (mobile) |
-| Auth | Better Auth |
+| Auth | Better Auth (email/password + Google) |
 | Database | Drizzle ORM + Neon PostgreSQL |
 | Payments | Stripe |
 | Email | Resend + React Email |
@@ -22,8 +22,9 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 | Maps | Mapbox GL JS |
 | Music | Spotify Web API + iTunes Search |
 | Error tracking | Sentry |
+| Product analytics | PostHog |
 | Monitoring | Checkly |
-| i18n | next-intl (en · es · fr) |
+| i18n | next-intl 4 (en · es · fr) |
 | Testing | Vitest · Playwright · Storybook · axe-core |
 
 ---
@@ -33,7 +34,7 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 ```
 bashly/
 ├── apps/
-│   ├── web/          # Next.js 14 web app
+│   ├── web/          # Next.js 15 web app
 │   └── mobile/       # Expo 52 React Native app
 ├── packages/
 │   ├── api-client/   # Typed fetch wrappers for Bashly API
@@ -77,32 +78,50 @@ npm run db:migrate --filter=@saas/web
 npm run dev
 ```
 
-- **Web:** http://localhost:3000
+- **Web:** http://127.0.0.1:3000
 - **Mobile:** Expo dev client — press `i` for iOS Simulator, `a` for Android Emulator
+
+> **Use `127.0.0.1`, not `localhost`.** Next.js prints `http://localhost:3000` on startup, and both addresses work, but Spotify OAuth only accepts loopback IP redirect URIs and the auth cookies are issued for `BETTER_AUTH_URL`. Opening the app on `localhost` can leave you signed out or break the Spotify connect flow. `127.0.0.1` is allowed as a dev origin in `next.config.mjs` (`allowedDevOrigins`).
 
 ---
 
 ## Environment variables
 
-All variables live in `apps/web/.env.local` for local development. Required keys:
+All variables live in `apps/web/.env.local` for local development. They are validated at startup in `apps/web/src/libs/Env.ts`, so the app will not start if a required key is missing.
+
+**Required:**
 
 | Variable | Description |
 |---|---|
-| `BETTER_AUTH_SECRET` | Secret key for Better Auth session signing |
-| `BETTER_AUTH_URL` | Public base URL (e.g. `http://localhost:3000`) |
 | `DATABASE_URL` | Neon PostgreSQL connection string |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key |
-| `STRIPE_SECRET_KEY` | Stripe secret key |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
-| `BILLING_PLAN_ENV` | `dev` or `prod` — controls which Stripe price IDs are used |
+| `BETTER_AUTH_SECRET` | Secret key for Better Auth session signing |
+| `BETTER_AUTH_URL` | Public base URL (local: `http://127.0.0.1:3000`). Defaults to that value if unset |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID (Google sign-in) |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret. Authorized redirect URI (local): `http://127.0.0.1:3000/api/auth/callback/google` |
 | `RESEND_API_KEY` | Resend API key for transactional email |
 | `R2_ENDPOINT` | Cloudflare R2 endpoint URL |
 | `R2_ACCESS_KEY_ID` | R2 access key |
 | `R2_SECRET_ACCESS_KEY` | R2 secret key |
 | `R2_BUCKET_NAME` | R2 bucket name |
-| `R2_PUBLIC_DOMAIN` | Public CDN domain for uploaded assets |
+| `R2_PUBLIC_DOMAIN` | Public CDN domain for uploaded assets (also allow-listed for `next/image`) |
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Mapbox public token (venue map display) |
 | `MAPBOX_SECRET_TOKEN` | Mapbox secret token (server-side geocoding) |
+| `SPOTIFY_CLIENT_ID` | Spotify app client ID |
+| `SPOTIFY_REDIRECT_URI` | Spotify OAuth callback (local: `http://127.0.0.1:3000/api/streaming/spotify/callback`) |
+
+**Optional** (not checked at startup; the related feature won't work without them):
+
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key (billing) |
+| `STRIPE_SECRET_KEY` | Stripe secret key (billing) |
+| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret (billing) |
+| `BILLING_PLAN_ENV` | `dev`, `test` or `prod` — controls which Stripe price IDs are used |
+| `NEXT_PUBLIC_APP_URL` | Public app URL used in emails, invite links and Stripe redirects |
+| `NEXT_PUBLIC_SENTRY_DSN` | Sentry DSN (error tracking) |
+| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog project key (analytics) |
+| `NEXT_PUBLIC_POSTHOG_HOST` | PostHog host (defaults to `https://us.i.posthog.com`) |
+| `LOGTAIL_SOURCE_TOKEN` | Better Stack (Logtail) source token for server logs |
 
 For CI and E2E tests, also set:
 
@@ -184,7 +203,7 @@ src/app/[locale]/
 ```bash
 # Development
 npm run dev              # Next.js + Spotlight dev servers
-npm run dev:next         # Next.js only (http://localhost:3000)
+npm run dev:next         # Next.js only (open http://127.0.0.1:3000)
 
 # Build
 npm run build            # Production build
@@ -215,6 +234,21 @@ npm run lint             # ESLint
 npm run lint:fix         # ESLint with auto-fix
 npm run check-types      # TypeScript type check
 ```
+
+### Next.js 15 conventions
+
+- **Request APIs are async.** `params` and `searchParams` are Promises in pages, layouts, route handlers and `generateMetadata`, and `headers()` / `cookies()` must be awaited:
+
+  ```typescript
+  export default async function Page(props: { params: Promise<{ locale: string }> }) {
+    const { locale } = await props.params;
+    setRequestLocale(locale);
+    // ...
+  }
+  ```
+
+- **i18n (next-intl 4).** Call `setRequestLocale(locale)` from `next-intl/server` at the top of every page and layout under `[locale]`. Client-side navigation helpers come from `@/libs/i18nNavigation`. Message keys are type-checked against `src/locales/en.json` (see `src/types/global.d.ts`).
+- **Sentry.** Server/edge setup lives in `src/instrumentation.ts`, browser setup in `src/instrumentation-client.ts`, and build options in `next.config.mjs` (`withSentryConfig` from `@sentry/nextjs/config`). Browser events are tunnelled through `/monitoring` in production, which is excluded from the middleware matcher.
 
 ---
 
@@ -355,6 +389,14 @@ Required GitHub secrets:
 | `TEST_EVENT_SLUG` | A11y tests (guest event page) |
 | `CROWDIN_PROJECT_ID` | i18n sync |
 | `CROWDIN_PERSONAL_TOKEN` | i18n sync |
+
+---
+
+## Dependency notes
+
+- **React stays on 18 for now.** `apps/mobile` (Expo 52 / React Native 0.76) requires React 18, and npm workspaces hoist a single copy of React for the whole repo. Next.js 15 supports React 18, and the App Router renders with Next's bundled React 19 build either way. Move both apps to React 19 together as part of the Expo SDK upgrade.
+- **Expo SDK upgrade is required before the next Android release.** Google Play only accepts new apps and app updates that target Android 16 (API level 36) or higher, which Expo 52 does not.
+- **Security checks.** Run `npm audit` from the repo root before releases. Upgrade the web app's runtime dependencies (`next`, `better-auth`, `drizzle-orm`, `sharp`, `@sentry/nextjs`) promptly when advisories are published.
 
 ---
 
