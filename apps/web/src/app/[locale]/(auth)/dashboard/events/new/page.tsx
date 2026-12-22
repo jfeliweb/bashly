@@ -74,9 +74,11 @@ const createEventFormSchema = createEventSchema.omit({
 
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
-type CreateEventFormValues = z.infer<typeof createEventFormSchema>;
+// Form fields hold the schema's input type; handleSubmit receives the parsed output.
+type CreateEventFormInput = z.input<typeof createEventFormSchema>;
+type CreateEventFormValues = z.output<typeof createEventFormSchema>;
 
-const defaultFormValues: CreateEventFormValues = {
+const defaultFormValues: CreateEventFormInput = {
   event_type: 'sweet16',
   title: '',
   event_date_str: '',
@@ -155,7 +157,7 @@ export default function NewEventPage() {
 
   const publishOnCreateRef = useRef(false);
 
-  const form = useForm<CreateEventFormValues>({
+  const form = useForm<CreateEventFormInput, unknown, CreateEventFormValues>({
     resolver: zodResolver(createEventFormSchema),
     defaultValues: defaultFormValues,
   });

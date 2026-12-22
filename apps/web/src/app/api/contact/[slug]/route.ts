@@ -2,6 +2,7 @@ import { guestContactSchema } from '@saas/validators';
 import { and, eq, inArray } from 'drizzle-orm';
 import { type NextRequest, NextResponse } from 'next/server';
 import { createElement } from 'react';
+import { z } from 'zod';
 
 import { GuestMessageEmail } from '@/emails/GuestMessageEmail';
 import { db } from '@/libs/DB';
@@ -71,7 +72,7 @@ export async function POST(req: NextRequest, context: RouteContext) {
   const parsed = guestContactSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Validation failed', details: parsed.error.flatten() },
+      { error: 'Validation failed', details: z.flattenError(parsed.error) },
       { status: 400 },
     );
   }

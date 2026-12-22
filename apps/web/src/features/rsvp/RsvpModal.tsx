@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type RsvpInput, rsvpSchema } from '@saas/validators';
+import { type RsvpFormInput, type RsvpInput, rsvpSchema } from '@saas/validators';
 import * as Sentry from '@sentry/nextjs';
 import FocusTrap from 'focus-trap-react';
 import { useTranslations } from 'next-intl';
@@ -57,7 +57,7 @@ export function RsvpModal({
     watch,
     reset,
     formState: { errors },
-  } = useForm<RsvpInput>({
+  } = useForm<RsvpFormInput, unknown, RsvpInput>({
     resolver: zodResolver(rsvpSchema),
     defaultValues: {
       name: '',

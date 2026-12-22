@@ -3,6 +3,7 @@ import * as Sentry from '@sentry/nextjs';
 import { and, count, eq } from 'drizzle-orm';
 import { type NextRequest, NextResponse } from 'next/server';
 import { createElement } from 'react';
+import { z } from 'zod';
 
 import { RsvpConfirmationEmail } from '@/emails/RsvpConfirmationEmail';
 import { db } from '@/libs/DB';
@@ -33,7 +34,7 @@ export async function POST(req: NextRequest, context: RouteContext) {
   const parsed = rsvpSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Validation failed', details: parsed.error.flatten() },
+      { error: 'Validation failed', details: z.flattenError(parsed.error) },
       { status: 400 },
     );
   }
