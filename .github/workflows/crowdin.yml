@@ -12,12 +12,24 @@ jobs:
     name: Synchronize with Crowdin
     runs-on: ubuntu-latest
 
+    env:
+      # Skip the sync until the CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN secrets exist.
+      CROWDIN_CONFIGURED: ${{ secrets.CROWDIN_PROJECT_ID != '' && secrets.CROWDIN_PERSONAL_TOKEN != '' }}
+
     steps:
+      - name: Skipped Crowdin sync
+        if: env.CROWDIN_CONFIGURED != 'true'
+        run: echo "::notice title=Crowdin skipped::Set the CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN repository secrets to sync translations."
+
       - uses: actions/checkout@v4
+        if: env.CROWDIN_CONFIGURED == 'true'
 
       - name: crowdin action
+        if: env.CROWDIN_CONFIGURED == 'true'
         uses: crowdin/github-action@v2
         with:
+          config: apps/web/crowdin.yml
+          base_path: apps/web
           upload_sources: true
           upload_translations: true
           download_translations: true

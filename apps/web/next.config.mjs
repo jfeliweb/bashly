@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 
 import withBundleAnalyzer from '@next/bundle-analyzer';
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import createJiti from 'jiti';
 import withNextIntl from 'next-intl/plugin';
 
@@ -29,6 +29,9 @@ export default withSentryConfig(
         dirs: ['.'],
       },
       poweredByHeader: false,
+      // Dev server only: allow opening the app at http://127.0.0.1:3000 (required for
+      // Spotify OAuth) while Next dev serves it as localhost.
+      allowedDevOrigins: ['127.0.0.1'],
       reactStrictMode: true,
       async headers() {
         return [
@@ -72,17 +75,24 @@ export default withSentryConfig(
     // side errors will fail.
     ...(process.env.NODE_ENV === 'production' && { tunnelRoute: '/monitoring' }),
 
-    // Hides source maps from generated client bundles
-    hideSourceMaps: true,
+    // Delete generated client source maps after they are uploaded to Sentry,
+    // so they are never publicly served (replaces the removed `hideSourceMaps`).
+    sourcemaps: {
+      deleteSourcemapsAfterUpload: true,
+    },
 
-    // Automatically tree-shake Sentry logger statements to reduce bundle size
-    disableLogger: true,
+    webpack: {
+      // Automatically tree-shake Sentry logger statements to reduce bundle size
+      treeshake: {
+        removeDebugLogging: true,
+      },
 
-    // Enables automatic instrumentation of Vercel Cron Monitors. (Does not yet work with App Router route handlers.)
-    // See the following for more information:
-    // https://docs.sentry.io/product/crons/
-    // https://vercel.com/docs/cron-jobs
-    automaticVercelMonitors: true,
+      // Enables automatic instrumentation of Vercel Cron Monitors. (Does not yet work with App Router route handlers.)
+      // See the following for more information:
+      // https://docs.sentry.io/product/crons/
+      // https://vercel.com/docs/cron-jobs
+      automaticVercelMonitors: true,
+    },
 
     // Disable Sentry telemetry
     telemetry: false,

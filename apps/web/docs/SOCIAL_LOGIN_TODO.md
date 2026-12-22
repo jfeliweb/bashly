@@ -88,8 +88,8 @@ APPLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
 
 6. **Enable Button**
 
-```typescript
-<SocialLoginPlaceholder provider="apple" disabled={false} />
+```tsx
+<SocialLoginPlaceholder provider="apple" disabled={false} />;
 ```
 
 ---

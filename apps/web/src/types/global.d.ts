@@ -1,5 +1,9 @@
 // Use type safe message keys with `next-intl`
-type Messages = typeof import('../locales/en.json');
+import type messages from '../locales/en.json';
 
-// eslint-disable-next-line ts/consistent-type-definitions
-declare interface IntlMessages extends Messages {}
+declare module 'next-intl' {
+  // eslint-disable-next-line ts/consistent-type-definitions
+  interface AppConfig {
+    Messages: typeof messages;
+  }
+}

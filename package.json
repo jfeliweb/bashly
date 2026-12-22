@@ -15,7 +15,7 @@
     "test": "turbo test",
     "clean": "turbo clean",
     "commit": "cz",
-    "prepare": "husky"
+    "prepare": "node .husky/install.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.5.0",
@@ -24,7 +24,7 @@
     "commitizen": "^4.3.1",
     "husky": "^9.1.6",
     "lint-staged": "^15.2.10",
-    "turbo": "^2.3.0",
+    "turbo": "^2.11.17",
     "typescript": "^5.6.3"
   },
   "config": {
@@ -32,9 +32,5 @@
       "path": "@commitlint/cz-commitlint"
     }
   },
-  "packageManager": "npm@10.0.0",
-  "dependencies": {
-    "posthog-js": "^1.356.1",
-    "posthog-react-native": "^4.36.1"
-  }
+  "packageManager": "npm@10.0.0"
 }

@@ -13,9 +13,9 @@ import { db } from '@/libs/DB';
 import { eventTable } from '@/models/Schema';
 import { PLAN_ID, PlanConfig } from '@/utils/AppConfig';
 
-export async function generateMetadata(props: { params: { locale: string } }) {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }) {
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: (await props.params).locale,
     namespace: 'Billing',
   });
   return {

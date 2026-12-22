@@ -1,14 +1,14 @@
 import { Bug, Mail, MessageSquare } from 'lucide-react';
 import type { Metadata } from 'next';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
 export async function generateMetadata(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: (await props.params).locale,
     namespace: 'ContactPage',
   });
   return {
@@ -18,9 +18,9 @@ export async function generateMetadata(props: {
 }
 
 export default async function ContactPage(props: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
-  unstable_setRequestLocale(props.params.locale);
+  setRequestLocale((await props.params).locale);
   const t = await getTranslations('ContactPage');
 
   return (
