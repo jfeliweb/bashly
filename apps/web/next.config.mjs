@@ -29,6 +29,9 @@ export default withSentryConfig(
         dirs: ['.'],
       },
       poweredByHeader: false,
+      // Dev server only: allow opening the app at http://127.0.0.1:3000 (required for
+      // Spotify OAuth) while Next dev serves it as localhost.
+      allowedDevOrigins: ['127.0.0.1'],
       reactStrictMode: true,
       async headers() {
         return [
