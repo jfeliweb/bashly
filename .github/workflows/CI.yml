@@ -87,7 +87,8 @@ jobs:
         run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
       - name: Linter
-        run: npm run lint
+        # apps/mobile has no ESLint config yet (add one with the Expo SDK upgrade).
+        run: npm run lint -- --filter=@saas/web
 
       - name: Type checking
         run: npm run check-types
