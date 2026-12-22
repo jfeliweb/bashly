@@ -7,9 +7,6 @@
     "icon": "./assets/icon.png",
     "scheme": "bashly",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.bashly.mobile"
