@@ -5,9 +5,9 @@ import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { Button } from '@/components/ui/button';
+import type { EditEventFormDefaults } from '@/features/events/EditEventForm';
 import {
   EditEventForm,
-  type EditEventFormDefaults,
 } from '@/features/events/EditEventForm';
 import { auth } from '@/libs/auth';
 import { db } from '@/libs/DB';

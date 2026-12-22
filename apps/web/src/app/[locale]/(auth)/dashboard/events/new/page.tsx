@@ -1,7 +1,8 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type CreateEventInput, createEventSchema } from '@saas/validators';
+import type { CreateEventInput } from '@saas/validators';
+import { createEventSchema } from '@saas/validators';
 import { ImagePlus, Loader2, X } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -31,9 +32,9 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { parseLocalDateTimeInput } from '@/features/events/event-date-time';
+import type { VenueAddressParts } from '@/features/events/VenueAddressAutofill';
 import {
   VenueAddressAutofill,
-  type VenueAddressParts,
 } from '@/features/events/VenueAddressAutofill';
 import { useRouter } from '@/libs/i18nNavigation';
 import { cn } from '@/utils/Helpers';

@@ -53,7 +53,7 @@ export function SongQueuePanel({ eventId, djMode = false, guestPagePath }: SongQ
 
   useEffect(() => {
     void loadSongs();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react/exhaustive-deps
   }, [filter, eventId]);
 
   async function loadSongs(): Promise<void> {
@@ -215,7 +215,7 @@ export function SongQueuePanel({ eventId, djMode = false, guestPagePath }: SongQ
                 >
                   {song.albumArtUrl
                     ? (
-                        // eslint-disable-next-line @next/next/no-img-element
+                        // eslint-disable-next-line next/no-img-element
                         <img
                           src={song.albumArtUrl}
                           alt=""

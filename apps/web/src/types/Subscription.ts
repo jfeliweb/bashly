@@ -45,8 +45,8 @@ export type IStripeSubscription = {
   stripeSubscriptionCurrentPeriodEnd: number | null;
 };
 
-export type PlanDetails =
-  | {
+export type PlanDetails
+  = | {
     isPaid: true;
     plan: PricingPlan;
     stripeDetails: IStripeSubscription;

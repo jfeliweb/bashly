@@ -1,7 +1,8 @@
 'use client';
 
 import { AddressAutofill } from '@mapbox/search-js-react';
-import { type ComponentPropsWithoutRef, forwardRef, useEffect, useRef } from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
+import { forwardRef, useEffect, useRef } from 'react';
 
 import { Input } from '@/components/ui/input';
 

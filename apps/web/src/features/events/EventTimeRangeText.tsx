@@ -19,7 +19,7 @@ export function EventTimeRangeText({
   const [viewerTimeZone, setViewerTimeZone] = useState<string | null>(null);
 
   useEffect(() => {
-    const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const resolved = new Intl.DateTimeFormat().resolvedOptions().timeZone;
     setViewerTimeZone(resolved || null);
   }, []);
 

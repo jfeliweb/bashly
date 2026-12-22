@@ -106,7 +106,7 @@ export function SongRequestWidget({
         setSearchTerm('');
         setResults([]);
         setMessage('');
-        setTimeout(() => setShowSuccess(false), 5000);
+        setTimeout(setShowSuccess, 5000, false);
       } else {
         const error = await res.json();
         const msg = error.error ?? t('submit_error');
@@ -202,7 +202,7 @@ export function SongRequestWidget({
                       }}
                       className="flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-black/5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[var(--theme-primary)]"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element -- external album art URL */}
+                      {/* eslint-disable-next-line next/no-img-element -- external album art URL */}
                       <img
                         src={track.album_art_url}
                         alt=""
@@ -236,7 +236,7 @@ export function SongRequestWidget({
                 className="mb-4 flex items-center gap-3 rounded-lg p-3"
                 style={{ backgroundColor: 'var(--theme-surface)' }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- external album art URL */}
+                {/* eslint-disable-next-line next/no-img-element -- external album art URL */}
                 <img
                   src={selectedSong.album_art_url}
                   alt=""

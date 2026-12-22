@@ -34,9 +34,9 @@ import {
   parseLocalDateTimeInput,
   splitDateTimeToLocalInputs,
 } from '@/features/events/event-date-time';
+import type { VenueAddressParts } from '@/features/events/VenueAddressAutofill';
 import {
   VenueAddressAutofill,
-  type VenueAddressParts,
 } from '@/features/events/VenueAddressAutofill';
 import { useRouter } from '@/libs/i18nNavigation';
 import { cn } from '@/utils/Helpers';

@@ -8,11 +8,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { logError, logWarn } from '@/libs/sentryLogger';
 
-type PromoState =
-  | { status: 'idle' }
-  | { status: 'loading' }
-  | { status: 'valid'; description: string }
-  | { status: 'invalid'; reason: string };
+type PromoState
+  = | { status: 'idle' }
+    | { status: 'loading' }
+    | { status: 'valid'; description: string }
+    | { status: 'invalid'; reason: string };
 
 type Props = {
   eventId: string;
@@ -37,10 +37,10 @@ type ValidatePromoError = {
   error: string;
 };
 
-type ValidatePromoResponse =
-  | ValidatePromoSuccess
-  | ValidatePromoFailure
-  | ValidatePromoError;
+type ValidatePromoResponse
+  = | ValidatePromoSuccess
+    | ValidatePromoFailure
+    | ValidatePromoError;
 
 function normalizeCode(code: string): string {
   return code.toUpperCase().trim();

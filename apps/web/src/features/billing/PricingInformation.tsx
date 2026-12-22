@@ -2,7 +2,8 @@ import { useTranslations } from 'next-intl';
 
 import { PricingCard } from '@/features/billing/PricingCard';
 import { PricingFeature } from '@/features/billing/PricingFeature';
-import { PlanConfig, type PlanId } from '@/utils/AppConfig';
+import type { PlanId } from '@/utils/AppConfig';
+import { PlanConfig } from '@/utils/AppConfig';
 
 export const PricingInformation = (props: {
   buttonList: Record<PlanId, React.ReactNode>;

@@ -151,12 +151,12 @@ export default async function EventDetailPage({ params }: PageProps) {
 
   const playlist = streamingConnection
     ? await db.query.playlistTable.findFirst({
-      where: and(
-        eq(playlistTable.eventId, eventId),
-        eq(playlistTable.streamingConnectionId, streamingConnection.id),
-        eq(playlistTable.platform, 'spotify'),
-      ),
-    })
+        where: and(
+          eq(playlistTable.eventId, eventId),
+          eq(playlistTable.streamingConnectionId, streamingConnection.id),
+          eq(playlistTable.platform, 'spotify'),
+        ),
+      })
     : null;
 
   const t = await getTranslations('EventDetail');

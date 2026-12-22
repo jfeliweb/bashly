@@ -1,6 +1,7 @@
 import { guestContactSchema } from '@saas/validators';
 import { and, eq, inArray } from 'drizzle-orm';
-import { type NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { createElement } from 'react';
 import { z } from 'zod';
 
