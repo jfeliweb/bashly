@@ -16,6 +16,26 @@ jobs:
     name: Build with ${{ matrix.node-version }}
     runs-on: ubuntu-latest
 
+    # apps/web validates its environment at build time (src/libs/Env.ts). The build
+    # never connects to these services, so non-secret placeholders are enough here.
+    # Keep this list in sync with the required keys in Env.ts.
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+      BETTER_AUTH_SECRET: ci-build-placeholder-secret
+      BETTER_AUTH_URL: http://127.0.0.1:3000
+      GOOGLE_CLIENT_ID: ci-placeholder
+      GOOGLE_CLIENT_SECRET: ci-placeholder
+      RESEND_API_KEY: re_ci_placeholder
+      R2_ENDPOINT: https://r2.example.com
+      R2_ACCESS_KEY_ID: ci-placeholder
+      R2_SECRET_ACCESS_KEY: ci-placeholder
+      R2_BUCKET_NAME: ci-placeholder
+      R2_PUBLIC_DOMAIN: https://cdn.example.com
+      MAPBOX_SECRET_TOKEN: ci-placeholder
+      NEXT_PUBLIC_MAPBOX_TOKEN: pk.ci-placeholder
+      SPOTIFY_CLIENT_ID: ci-placeholder
+      SPOTIFY_REDIRECT_URI: http://127.0.0.1:3000/api/streaming/spotify/callback
+
     steps:
       - uses: actions/checkout@v3
       - name: Use Node.js ${{ matrix.node-version }}
