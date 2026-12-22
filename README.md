@@ -10,8 +10,8 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 
 | Layer | Technology |
 |---|---|
-| Web framework | Next.js 15 (App Router) · React 18 |
-| Mobile | Expo 52 + Expo Router |
+| Web framework | Next.js 15 (App Router) · React 19 |
+| Mobile | Expo SDK 58 (React Native 0.88) + Expo Router |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v3 + shadcn/ui (web) · NativeWind v4 (mobile) |
 | Auth | Better Auth (email/password + Google) |
@@ -35,7 +35,7 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 bashly/
 ├── apps/
 │   ├── web/          # Next.js 15 web app
-│   └── mobile/       # Expo 52 React Native app
+│   └── mobile/       # Expo SDK 58 React Native app
 ├── packages/
 │   ├── api-client/   # Typed fetch wrappers for Bashly API
 │   ├── tailwind-config/  # Shared Tailwind design tokens
@@ -54,7 +54,7 @@ Managed with [Turborepo](https://turbo.build) and npm workspaces.
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22.13+ (Expo SDK 58's minimum; the web app alone runs on 20+)
 - A [Neon](https://neon.tech) PostgreSQL database
 - A [Stripe](https://stripe.com) account
 - A [Resend](https://resend.com) account
@@ -254,7 +254,7 @@ npm run check-types      # TypeScript type check
 
 ## Mobile app (`apps/mobile`)
 
-Built with Expo 52 and Expo Router (file-based routing). Shares auth, types, validators, and API client with the web app.
+Built with Expo SDK 58 (React Native 0.88, React 19.3) and Expo Router (file-based routing). Shares auth, types, validators, and API client with the web app.
 
 ### Route structure
 
@@ -394,8 +394,8 @@ Required GitHub secrets:
 
 ## Dependency notes
 
-- **React stays on 18 for now.** `apps/mobile` (Expo 52 / React Native 0.76) requires React 18, and npm workspaces hoist a single copy of React for the whole repo. Next.js 15 supports React 18, and the App Router renders with Next's bundled React 19 build either way. Move both apps to React 19 together as part of the Expo SDK upgrade.
-- **Expo SDK upgrade is required before the next Android release.** Google Play only accepts new apps and app updates that target Android 16 (API level 36) or higher, which Expo 52 does not.
+- **One React version for the whole repo.** npm workspaces hoist a single copy of React, so `react` and `react-dom` are pinned to the same exact version in `apps/web` and `apps/mobile` (currently `19.3.0`, the version Expo SDK 58 requires). When upgrading Expo, update React in both apps together; a mismatch puts two copies of React in the tree and breaks hooks in tests and Next's fallback pages.
+- **Expo SDK versions.** Use `npx expo install <package>` for any React Native or Expo dependency so versions match the SDK, and run `npx expo-doctor` after upgrades. Expo Go from the app stores supports one SDK at a time, so after Expo Go moves to a newer SDK, use a development build (`npx expo run:ios` / `run:android`) or upgrade the SDK.
 - **Security checks.** Run `npm audit` from the repo root before releases. Upgrade the web app's runtime dependencies (`next`, `better-auth`, `drizzle-orm`, `sharp`, `@sentry/nextjs`) promptly when advisories are published.
 
 ---
