@@ -96,18 +96,21 @@ export default function SignInScreen() {
           onPress={handleSignIn}
           disabled={loading}
         >
-          {loading ? (
-            <ActivityIndicator color="white" />
-          ) : (
-            <Text className="font-semibold text-primary-foreground">
-              Sign In
-            </Text>
-          )}
+          {loading
+            ? (
+                <ActivityIndicator color="white" />
+              )
+            : (
+                <Text className="font-semibold text-primary-foreground">
+                  Sign In
+                </Text>
+              )}
         </TouchableOpacity>
 
         <View className="flex-row justify-center">
           <Text className="text-muted-foreground">
-            Don&apos;t have an account?{' '}
+            Don&apos;t have an account?
+            {' '}
           </Text>
           <Link href="/(auth)/sign-up" asChild>
             <TouchableOpacity>

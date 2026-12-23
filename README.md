@@ -281,6 +281,8 @@ npm run lint      # ESLint
 npm run check-types  # TypeScript type check
 ```
 
+ESLint uses the same `@antfu/eslint-config` preset and import sorting as the web app, plus Expo's rules from `eslint-plugin-expo` (`apps/mobile/eslint.config.mjs`). CI lints both apps.
+
 ---
 
 ## Shared packages
