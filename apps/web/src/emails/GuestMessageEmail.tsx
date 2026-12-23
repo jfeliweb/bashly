@@ -1,4 +1,4 @@
-import { Button, Hr, Section, Text } from '@react-email/components';
+import { Button, Hr, Section, Text } from 'react-email';
 
 import { getBaseUrl } from '@/utils/Helpers';
 
