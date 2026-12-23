@@ -4,6 +4,9 @@ import createMiddleware from 'next-intl/middleware';
 
 import { AllLocales, AppConfig } from './utils/AppConfig';
 
+// Next.js 16 renamed `middleware.ts` to `proxy.ts`. It runs on the Node.js runtime
+// (on Netlify: no filesystem access or native addons).
+
 const intlMiddleware = createMiddleware({
   locales: AllLocales,
   localePrefix: AppConfig.localePrefix,
@@ -55,9 +58,9 @@ function isProtectedPath(pathname: string): boolean {
   );
 }
 
-export default async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   // Better Auth uses the __Secure- prefix on cookie names when baseURL is https://.
-  // Check both names so the middleware works in dev (plain name) and production (__Secure- prefix).
+  // Check both names so the proxy works in dev (plain name) and production (__Secure- prefix).
   const sessionToken
     = request.cookies.get('better-auth.session_token')
       ?? request.cookies.get('__Secure-better-auth.session_token');

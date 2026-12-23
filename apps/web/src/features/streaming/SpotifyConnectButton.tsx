@@ -30,6 +30,7 @@ export function SpotifyConnectButton({
   return (
     <Button
       onClick={() => {
+        // eslint-disable-next-line next/no-location-assign-relative-destination -- full-page navigation to the OAuth route handler, which redirects to Spotify
         window.location.href = '/api/streaming/spotify/connect';
       }}
       variant="outline"
