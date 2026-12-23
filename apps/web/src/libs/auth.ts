@@ -1,3 +1,4 @@
+import { expo } from '@better-auth/expo';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { createElement } from 'react';
@@ -56,6 +57,8 @@ export const auth = betterAuth({
       clientSecret: Env.GOOGLE_CLIENT_SECRET,
     },
   },
+  // Lets the Expo app (apps/mobile) sign in: handles its origin and deep-link redirects.
+  plugins: [expo()],
   session: {
     cookieCache: {
       enabled: true,
@@ -64,6 +67,13 @@ export const auth = betterAuth({
   },
   trustedOrigins: [
     appUrl,
+    // The mobile app's deep-link scheme (`scheme` in apps/mobile/app.json).
+    'bashly://',
     ...(process.env.ENVIRONMENT === 'local' ? ['http://localhost:3000'] : []),
+    // Expo Go and development builds served by Metro use exp:// URLs with the dev machine's
+    // LAN address. Development only, as Better Auth's Expo guide recommends.
+    ...(process.env.NODE_ENV === 'development'
+      ? ['exp://', 'exp://**', 'exp://192.168.*.*:*/**']
+      : []),
   ],
 });

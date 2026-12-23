@@ -8,8 +8,8 @@ export const authClient = createAuthClient({
   baseURL: API_URL,
   plugins: [
     expoClient({
-      scheme: 'saas-mobile',
-      storagePrefix: 'saas',
+      scheme: 'bashly', // must match `scheme` in app.json and the server's trustedOrigins
+      storagePrefix: 'bashly',
       storage: SecureStore,
     }),
   ],
