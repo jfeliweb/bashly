@@ -66,10 +66,9 @@ jobs:
       # E2E_DATABASE_URL, E2E_TEST_USER_EMAIL, E2E_TEST_USER_PASSWORD, TEST_EVENT_SLUG
       # (and optionally PERCY_TOKEN for visual snapshots).
       RUN_E2E: ${{ secrets.E2E_DATABASE_URL != '' && secrets.E2E_TEST_USER_EMAIL != '' && secrets.E2E_TEST_USER_PASSWORD != '' }}
-      # Storybook tests are off until Storybook is upgraded: @storybook/nextjs 8.6 cannot
-      # build against Next.js 15.5. Set the repository variable RUN_STORYBOOK_TESTS=true
-      # to turn them back on.
-      RUN_STORYBOOK: ${{ vars.RUN_STORYBOOK_TESTS == 'true' }}
+      # Storybook tests run by default. Set the repository variable RUN_STORYBOOK_TESTS=false
+      # to skip them.
+      RUN_STORYBOOK: ${{ vars.RUN_STORYBOOK_TESTS != 'false' }}
 
     steps:
       - uses: actions/checkout@v4

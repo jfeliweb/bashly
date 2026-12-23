@@ -36,5 +36,5 @@ export async function register() {
   }
 }
 
-// Reports errors thrown in Server Components, route handlers and middleware.
+// Reports errors thrown in Server Components, route handlers and the proxy (src/proxy.ts).
 export const onRequestError = Sentry.captureRequestError;

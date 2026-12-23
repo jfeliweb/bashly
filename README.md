@@ -10,7 +10,7 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 
 | Layer | Technology |
 |---|---|
-| Web framework | Next.js 15 (App Router) · React 19 |
+| Web framework | Next.js 16 (App Router, Turbopack) · React 19 |
 | Mobile | Expo SDK 58 (React Native 0.88) + Expo Router |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v3 + shadcn/ui (web) · NativeWind v4 (mobile) |
@@ -34,7 +34,7 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 ```
 bashly/
 ├── apps/
-│   ├── web/          # Next.js 15 web app
+│   ├── web/          # Next.js 16 web app
 │   └── mobile/       # Expo SDK 58 React Native app
 ├── packages/
 │   ├── api-client/   # Typed fetch wrappers for Bashly API
@@ -235,7 +235,7 @@ npm run lint:fix         # ESLint with auto-fix
 npm run check-types      # TypeScript type check
 ```
 
-### Next.js 15 conventions
+### Next.js 16 conventions
 
 - **Request APIs are async.** `params` and `searchParams` are Promises in pages, layouts, route handlers and `generateMetadata`, and `headers()` / `cookies()` must be awaited:
 
@@ -247,8 +247,10 @@ npm run check-types      # TypeScript type check
   }
   ```
 
+- **Proxy, not middleware.** Route protection and locale handling live in `src/proxy.ts` (Next.js 16 renamed `middleware.ts`; the exported function is `proxy`). It runs on the Node.js runtime; on Netlify that means no filesystem access or native addons.
+- **Turbopack.** `next dev` and `next build` use Turbopack. `npm run build-stats -w @saas/web` builds with webpack instead, because `@next/bundle-analyzer` needs it for its report.
 - **i18n (next-intl 4).** Call `setRequestLocale(locale)` from `next-intl/server` at the top of every page and layout under `[locale]`. Client-side navigation helpers come from `@/libs/i18nNavigation`. Message keys are type-checked against `src/locales/en.json` (see `src/types/global.d.ts`).
-- **Sentry.** Server/edge setup lives in `src/instrumentation.ts`, browser setup in `src/instrumentation-client.ts`, and build options in `next.config.mjs` (`withSentryConfig` from `@sentry/nextjs/config`). Browser events are tunnelled through `/monitoring` in production, which is excluded from the middleware matcher.
+- **Sentry.** Server/edge setup lives in `src/instrumentation.ts`, browser setup in `src/instrumentation-client.ts`, and build options in `next.config.mjs` (`withSentryConfig` from `@sentry/nextjs/config`). Browser events are tunnelled through `/monitoring` in production, which is excluded from the proxy matcher.
 
 ---
 

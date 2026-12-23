@@ -25,9 +25,6 @@ const securityHeaders = [
 export default withSentryConfig(
   bundleAnalyzer(
     withNextIntlConfig({
-      eslint: {
-        dirs: ['.'],
-      },
       poweredByHeader: false,
       // Dev server only: allow opening the app at http://127.0.0.1:3000 (required for
       // Spotify OAuth) while Next dev serves it as localhost.
@@ -71,7 +68,7 @@ export default withSentryConfig(
 
     // Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
     // Disabled in development to avoid proxy ETIMEDOUT when Sentry ingest is slow/unreachable.
-    // Note: Check that the configured route will not match with your Next.js middleware, otherwise reporting of client-
+    // Note: Check that the configured route will not match with your Next.js proxy (src/proxy.ts), otherwise reporting of client-
     // side errors will fail.
     ...(process.env.NODE_ENV === 'production' && { tunnelRoute: '/monitoring' }),
 
