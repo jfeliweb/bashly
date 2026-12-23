@@ -55,7 +55,7 @@ export function SongVotingList({
   useEffect(() => {
     loadSongs();
     loadVotedSongs();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- loadSongs/loadVotedSongs depend on eventSlug and state; avoid stale closures
+    // eslint-disable-next-line react/exhaustive-deps -- loadSongs/loadVotedSongs depend on eventSlug and state; avoid stale closures
   }, [eventSlug]);
 
   async function loadSongs() {
@@ -209,7 +209,7 @@ export function SongVotingList({
             </span>
             {song.albumArtUrl
               ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- external album art URL
+                  // eslint-disable-next-line next/no-img-element -- external album art URL
                   <img
                     src={song.albumArtUrl}
                     alt=""

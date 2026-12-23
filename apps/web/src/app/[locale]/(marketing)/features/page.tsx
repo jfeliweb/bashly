@@ -16,17 +16,17 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
-type FeatureId =
-  | 'guest_management'
-  | 'song_requests'
-  | 'spotify_export'
-  | 'invite_links'
-  | 'event_schedule'
-  | 'gift_registry'
-  | 'team_roles'
-  | 'email_notifications'
-  | 'privacy_security'
-  | 'fast_reliable';
+type FeatureId
+  = | 'guest_management'
+    | 'song_requests'
+    | 'spotify_export'
+    | 'invite_links'
+    | 'event_schedule'
+    | 'gift_registry'
+    | 'team_roles'
+    | 'email_notifications'
+    | 'privacy_security'
+    | 'fast_reliable';
 
 const FEATURE_ICONS: Record<FeatureId, React.ComponentType<{ className?: string }>> = {
   guest_management: Users,

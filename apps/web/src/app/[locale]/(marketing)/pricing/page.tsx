@@ -9,19 +9,19 @@ type PlanId = 'free' | 'celebration' | 'premium' | 'planner';
 
 type BillingKey = 'forever_free' | 'per_event' | 'per_month';
 
-type PlanFeatureKey =
-  | 'activeEvents'
-  | 'guestsPerEvent'
-  | 'songRequests'
-  | 'streamingExport'
-  | 'registryLinks'
-  | 'emailNotifications'
-  | 'qrCodes'
-  | 'schedule'
-  | 'teamRoles'
-  | 'vendorPortal'
-  | 'whiteLabel'
-  | 'prioritySupport';
+type PlanFeatureKey
+  = | 'activeEvents'
+    | 'guestsPerEvent'
+    | 'songRequests'
+    | 'streamingExport'
+    | 'registryLinks'
+    | 'emailNotifications'
+    | 'qrCodes'
+    | 'schedule'
+    | 'teamRoles'
+    | 'vendorPortal'
+    | 'whiteLabel'
+    | 'prioritySupport';
 
 type PlanFeatures = Record<PlanFeatureKey, number | boolean>;
 
@@ -34,19 +34,19 @@ type Plan = {
   features: PlanFeatures;
 };
 
-type FeatureLabelKey =
-  | 'features.active_events_label'
-  | 'features.guests_per_event_label'
-  | 'features.song_requests_label'
-  | 'features.streaming_export_label'
-  | 'features.registry_links_label'
-  | 'features.email_notifications_label'
-  | 'features.qr_codes_label'
-  | 'features.schedule_label'
-  | 'features.team_roles_label'
-  | 'features.vendor_portal_label'
-  | 'features.white_label_label'
-  | 'features.priority_support_label';
+type FeatureLabelKey
+  = | 'features.active_events_label'
+    | 'features.guests_per_event_label'
+    | 'features.song_requests_label'
+    | 'features.streaming_export_label'
+    | 'features.registry_links_label'
+    | 'features.email_notifications_label'
+    | 'features.qr_codes_label'
+    | 'features.schedule_label'
+    | 'features.team_roles_label'
+    | 'features.vendor_portal_label'
+    | 'features.white_label_label'
+    | 'features.priority_support_label';
 
 type FeatureConfig = {
   key: PlanFeatureKey;

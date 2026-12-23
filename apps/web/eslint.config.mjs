@@ -1,5 +1,4 @@
 import antfu from '@antfu/eslint-config';
-import nextPlugin from '@next/eslint-plugin-next';
 import jestDom from 'eslint-plugin-jest-dom';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import playwright from 'eslint-plugin-playwright';
@@ -9,6 +8,7 @@ import testingLibrary from 'eslint-plugin-testing-library';
 
 export default antfu({
   react: true,
+  nextjs: true, // @next/eslint-plugin-next recommended + core-web-vitals, rules prefixed `next/`
   typescript: true,
 
   lessOpinionated: true,
@@ -27,14 +27,6 @@ export default antfu({
     'next-env.d.ts',
   ],
 }, ...tailwind.configs['flat/recommended'], jsxA11y.flatConfigs.recommended, {
-  plugins: {
-    '@next/next': nextPlugin,
-  },
-  rules: {
-    ...nextPlugin.configs.recommended.rules,
-    ...nextPlugin.configs['core-web-vitals'].rules,
-  },
-}, {
   plugins: {
     'simple-import-sort': simpleImportSort,
   },
@@ -58,6 +50,7 @@ export default antfu({
   rules: {
     'import/order': 'off', // Avoid conflicts with `simple-import-sort` plugin
     'sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
+    'perfectionist/sort-imports': 'off', // Avoid conflicts with `simple-import-sort` plugin
     'style/brace-style': ['error', '1tbs'], // Use the default brace style
     'ts/consistent-type-definitions': ['error', 'type'], // Use `type` instead of `interface`
     'react/prefer-destructuring-assignment': 'off', // Vscode doesn't support automatically destructuring, it's a pain to add a new variable

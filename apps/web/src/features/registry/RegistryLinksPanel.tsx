@@ -75,7 +75,7 @@ export function RegistryLinksPanel({ eventId, registryEnabled }: RegistryLinksPa
   async function handleCopy(link: RegistryLink) {
     await navigator.clipboard.writeText(link.url);
     setCopiedId(link.id);
-    setTimeout(() => setCopiedId(null), 2000);
+    setTimeout(setCopiedId, 2000, null);
   }
 
   async function handleDelete(linkId: string) {

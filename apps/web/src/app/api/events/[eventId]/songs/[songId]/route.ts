@@ -86,9 +86,9 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
   ) {
     const rsvp = existingSong.rsvpId
       ? await db.query.rsvpTable.findFirst({
-        where: eq(rsvpTable.id, existingSong.rsvpId),
-        columns: { email: true },
-      })
+          where: eq(rsvpTable.id, existingSong.rsvpId),
+          columns: { email: true },
+        })
       : null;
 
     if (rsvp?.email) {

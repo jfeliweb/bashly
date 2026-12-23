@@ -11,7 +11,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { usePathname, useRouter } from '@/libs/i18nNavigation';
-import { AllLocales, AppConfig, type AppLocale } from '@/utils/AppConfig';
+import type { AppLocale } from '@/utils/AppConfig';
+import { AllLocales, AppConfig } from '@/utils/AppConfig';
 
 export const LocaleSwitcher = () => {
   const router = useRouter();

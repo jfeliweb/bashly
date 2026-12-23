@@ -36,5 +36,10 @@
       "path": "@commitlint/cz-commitlint"
     }
   },
-  "packageManager": "npm@10.0.0"
+  "packageManager": "npm@10.0.0",
+  "overrides": {
+    "oxfmt": {
+      "tinypool": "^2.2.0"
+    }
+  }
 }

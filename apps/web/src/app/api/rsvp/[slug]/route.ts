@@ -1,7 +1,8 @@
 import { rsvpSchema } from '@saas/validators';
 import * as Sentry from '@sentry/nextjs';
 import { and, count, eq } from 'drizzle-orm';
-import { type NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { createElement } from 'react';
 import { z } from 'zod';
 

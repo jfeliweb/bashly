@@ -84,9 +84,9 @@ export async function POST(req: NextRequest) {
 
     const plan = PlanConfig[PLAN_ID.CELEBRATION];
     const priceId
-    = Env.BILLING_PLAN_ENV === 'prod' || Env.NODE_ENV === 'production'
-      ? plan.prodPriceId
-      : plan.devPriceId;
+      = Env.BILLING_PLAN_ENV === 'prod' || Env.NODE_ENV === 'production'
+        ? plan.prodPriceId
+        : plan.devPriceId;
 
     if (!priceId || !Env.STRIPE_SECRET_KEY) {
       return NextResponse.json(

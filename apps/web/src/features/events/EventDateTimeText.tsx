@@ -30,7 +30,7 @@ export function EventDateTimeText({
       return;
     }
 
-    const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const resolved = new Intl.DateTimeFormat().resolvedOptions().timeZone;
     setViewerTimeZone(resolved || null);
   }, [timeZone]);
 
