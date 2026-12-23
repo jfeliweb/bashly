@@ -5,12 +5,21 @@
 import * as Sentry from '@sentry/nextjs';
 import * as Spotlight from '@spotlightjs/spotlight';
 
+import { sentryDataCollection } from './libs/sentryDataCollection';
+
 Sentry.init({
   // Sentry DSN
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
   // Adjust this value in production, or use tracesSampler for greater control
   tracesSampleRate: 1,
+
+  // Keep the Sentry 10 privacy defaults (no IPs, cookies, bodies, …)
+  dataCollection: sentryDataCollection,
+
+  // Send events through our own route (src/app/monitoring/route.ts) so ad-blockers don't drop them.
+  // Off in development, where events go straight to Sentry (and Spotlight).
+  ...(process.env.NODE_ENV === 'production' && { tunnel: '/monitoring' }),
 
   // Setting this option to true will print useful information to the console while you're setting up Sentry.
   debug: false,

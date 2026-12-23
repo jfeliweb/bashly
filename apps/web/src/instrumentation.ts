@@ -1,5 +1,7 @@
 import * as Sentry from '@sentry/nextjs';
 
+import { sentryDataCollection } from './libs/sentryDataCollection';
+
 export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs') {
     // Node.js Sentry configuration
@@ -12,6 +14,9 @@ export async function register() {
 
       // Adjust this value in production, or use tracesSampler for greater control
       tracesSampleRate: 1,
+
+      // Keep the Sentry 10 privacy defaults (no IPs, cookies, bodies, …)
+      dataCollection: sentryDataCollection,
 
       // Setting this option to true will print useful information to the console while you're setting up Sentry.
       debug: false,
@@ -29,6 +34,9 @@ export async function register() {
 
       // Adjust this value in production, or use tracesSampler for greater control
       tracesSampleRate: 1,
+
+      // Keep the Sentry 10 privacy defaults (no IPs, cookies, bodies, …)
+      dataCollection: sentryDataCollection,
 
       // Setting this option to true will print useful information to the console while you're setting up Sentry.
       debug: false,
