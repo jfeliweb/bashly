@@ -11,7 +11,7 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 | Layer | Technology |
 |---|---|
 | Web framework | Next.js 16 (App Router, Turbopack) · React 19 |
-| Mobile | Expo SDK 58 (React Native 0.88) + Expo Router |
+| Mobile | Expo SDK 59 (React Native 0.89) + Expo Router |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v3 + shadcn/ui (web) · NativeWind v4 (mobile) |
 | Auth | Better Auth (email/password + Google) |
@@ -35,7 +35,7 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 bashly/
 ├── apps/
 │   ├── web/          # Next.js 16 web app
-│   └── mobile/       # Expo SDK 58 React Native app
+│   └── mobile/       # Expo SDK 59 React Native app
 ├── packages/
 │   ├── api-client/   # Typed fetch wrappers for Bashly API
 │   ├── tailwind-config/  # Shared Tailwind design tokens
@@ -54,7 +54,7 @@ Managed with [Turborepo](https://turbo.build) and npm workspaces.
 
 ### Prerequisites
 
-- Node.js 22.13+ (Expo SDK 58's minimum; the web app alone runs on 20+)
+- Node.js 22.13+ (Expo SDK 59's minimum; the web app alone runs on 20+)
 - A [Neon](https://neon.tech) PostgreSQL database
 - A [Stripe](https://stripe.com) account
 - A [Resend](https://resend.com) account
@@ -256,7 +256,7 @@ npm run check-types      # TypeScript type check
 
 ## Mobile app (`apps/mobile`)
 
-Built with Expo SDK 58 (React Native 0.88, React 19.3) and Expo Router (file-based routing). Shares auth, types, validators, and API client with the web app.
+Built with Expo SDK 59 (React Native 0.89, React 19.3) and Expo Router (file-based routing). Shares auth, types, validators, and API client with the web app.
 
 ### Route structure
 
@@ -274,12 +274,35 @@ app/
 ### Scripts
 
 ```bash
-npm run dev       # Expo dev server
+npm run dev       # Expo dev server (Expo Go)
+npm run dev:client   # Expo dev server for a development build
 npm run ios       # Run on iOS Simulator
 npm run android   # Run on Android Emulator
 npm run lint      # ESLint
 npm run check-types  # TypeScript type check
 ```
+
+### Development builds
+
+A development build is your own build of the app with `expo-dev-client`, so testing on a phone doesn't depend on which SDK the store's Expo Go supports. Profiles live in `apps/mobile/eas.json`:
+
+| Profile | Use |
+|---|---|
+| `development` | Dev client for phones (internal distribution) |
+| `development-simulator` | Dev client for the iOS Simulator |
+| `preview` | Internal test build against `https://bashly.app` |
+| `production` | Store build (build number auto-incremented by EAS) |
+
+First time, from `apps/mobile`: install EAS CLI (`npm i -g eas-cli`), run `eas login`, then `eas init` to link the project to your Expo account (this adds the project ID to `app.json`). iPhone builds need an Apple Developer account; `eas device:create` registers your phone for internal builds.
+
+```bash
+npm run build:dev:ios            # iPhone dev client
+npm run build:dev:ios-simulator  # iOS Simulator dev client
+npm run build:dev:android        # Android dev client (APK)
+npm run dev:client               # then start Metro and open the dev client
+```
+
+Native builds need `apps/mobile/assets/icon.png` (1024×1024), which isn't in the repo yet. Local builds (`npx expo run:ios`) generate `ios/` and `android/` folders, which are git-ignored.
 
 ESLint uses the same `@antfu/eslint-config` preset and import sorting as the web app, plus Expo's rules from `eslint-plugin-expo` (`apps/mobile/eslint.config.mjs`). CI lints both apps.
 
@@ -401,8 +424,8 @@ Required GitHub secrets:
 
 ## Dependency notes
 
-- **One React version for the whole repo.** npm workspaces hoist a single copy of React, so `react` and `react-dom` are pinned to the same exact version in `apps/web` and `apps/mobile` (currently `19.3.0`, the version Expo SDK 58 requires). When upgrading Expo, update React in both apps together; a mismatch puts two copies of React in the tree and breaks hooks in tests and Next's fallback pages.
-- **Expo SDK versions.** Use `npx expo install <package>` for any React Native or Expo dependency so versions match the SDK, and run `npx expo-doctor` after upgrades. Expo Go from the app stores supports one SDK at a time, so after Expo Go moves to a newer SDK, use a development build (`npx expo run:ios` / `run:android`) or upgrade the SDK.
+- **One React version for the whole repo.** npm workspaces hoist a single copy of React, so `react` and `react-dom` are pinned to the same exact version in `apps/web` and `apps/mobile` (currently `19.3.0`, the version Expo SDK 59 requires). When upgrading Expo, update React in both apps together; a mismatch puts two copies of React in the tree and breaks hooks in tests and Next's fallback pages.
+- **Expo SDK versions.** Use `npx expo install <package>` for any React Native or Expo dependency so versions match the SDK, and run `npx expo-doctor` after upgrades. Expo Go from the app stores supports one SDK at a time, so after Expo Go moves to a newer SDK, use a development build (see Development builds above) or upgrade the SDK.
 - **Security checks.** Run `npm audit` from the repo root before releases. Upgrade the web app's runtime dependencies (`next`, `better-auth`, `drizzle-orm`, `sharp`, `@sentry/nextjs`) promptly when advisories are published.
 
 ---
