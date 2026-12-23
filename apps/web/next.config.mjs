@@ -66,29 +66,18 @@ export default withSentryConfig(
     // Upload a larger set of source maps for prettier stack traces (increases build time)
     widenClientFileUpload: true,
 
-    // Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-    // Disabled in development to avoid proxy ETIMEDOUT when Sentry ingest is slow/unreachable.
-    // Note: Check that the configured route will not match with your Next.js proxy (src/proxy.ts), otherwise reporting of client-
-    // side errors will fail.
-    ...(process.env.NODE_ENV === 'production' && { tunnelRoute: '/monitoring' }),
+    // The browser tunnel to Sentry is the route handler at src/app/monitoring/route.ts
+    // (`tunnel: '/monitoring'` in src/instrumentation-client.ts), not `tunnelRoute`.
 
     // Delete generated client source maps after they are uploaded to Sentry,
-    // so they are never publicly served (replaces the removed `hideSourceMaps`).
+    // so they are never publicly served.
     sourcemaps: {
-      deleteSourcemapsAfterUpload: true,
+      delete: true,
     },
 
-    webpack: {
-      // Automatically tree-shake Sentry logger statements to reduce bundle size
-      treeshake: {
-        removeDebugLogging: true,
-      },
-
-      // Enables automatic instrumentation of Vercel Cron Monitors. (Does not yet work with App Router route handlers.)
-      // See the following for more information:
-      // https://docs.sentry.io/product/crons/
-      // https://vercel.com/docs/cron-jobs
-      automaticVercelMonitors: true,
+    // Tree-shake the Sentry SDK's debug logging from the bundle (webpack and Turbopack builds).
+    bundleSizeOptimizations: {
+      excludeDebugStatements: true,
     },
 
     // Disable Sentry telemetry
