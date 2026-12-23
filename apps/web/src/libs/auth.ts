@@ -31,6 +31,8 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
+    // After a password reset, sign out every other session (e.g. if the old password leaked).
+    revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
