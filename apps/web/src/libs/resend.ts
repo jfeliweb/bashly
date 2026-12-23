@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { render } from 'react-email';
 import { Resend } from 'resend';
 
 import { Env } from './Env';
@@ -33,11 +34,15 @@ export async function sendEmail({
   }
 
   try {
+    // Render with React Email ourselves rather than passing `react` to Resend: since Resend 5,
+    // `@react-email/render` is only an optional peer of the SDK, and we already depend on `react-email`.
+    const html = await render(react);
+
     const { data, error } = await resend.emails.send({
       from,
       to,
       subject,
-      react,
+      html,
       ...(replyTo && { replyTo }),
     });
 
