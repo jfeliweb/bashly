@@ -12,7 +12,7 @@
     "clean": "rimraf .next out coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "check-types": "tsc --noEmit --pretty",
+    "check-types": "next typegen && tsc --noEmit --pretty",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:create-event": "dotenv -e .env.local -- playwright test tests/e2e/CreateEvent.e2e.ts",
