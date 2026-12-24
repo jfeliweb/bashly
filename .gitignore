@@ -14,6 +14,8 @@ coverage
 # storybook
 storybook-static
 *storybook.log
+# lock file Storybook 10 writes while it runs
+storybook.lock
 
 # playwright
 test-results/
@@ -22,6 +24,8 @@ playwright/.cache/
 
 # next.js
 .next
+# rewritten by next dev / next build / next typegen; `check-types` runs `next typegen` first
+next-env.d.ts
 out
 
 # cache
