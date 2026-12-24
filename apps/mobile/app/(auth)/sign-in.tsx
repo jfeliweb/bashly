@@ -1,4 +1,5 @@
 import { Link, useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import {
   ActivityIndicator,
@@ -10,7 +11,7 @@ import {
   View,
 } from 'react-native';
 
-import { signIn } from '@/lib/auth-client';
+import { API_URL, signIn } from '@/lib/auth-client';
 
 export default function SignInScreen() {
   const router = useRouter();
@@ -89,6 +90,14 @@ export default function SignInScreen() {
             secureTextEntry
             autoComplete="password"
           />
+          {/* Password resets happen on the web app; the emailed link opens there too. */}
+          <TouchableOpacity
+            className="mt-2 self-end"
+            onPress={() => WebBrowser.openBrowserAsync(`${API_URL}/forgot-password`)}
+            accessibilityRole="link"
+          >
+            <Text className="text-sm font-medium text-primary">Forgot password?</Text>
+          </TouchableOpacity>
         </View>
 
         <TouchableOpacity

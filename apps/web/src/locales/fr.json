@@ -358,6 +358,14 @@
     "or_continue_with": "Ou continuer avec",
     "social_coming_soon_hint": "Connexion sociale bientôt disponible. Pour l'instant, utilisez l'e-mail et le mot de passe."
   },
+  "ForgotPassword": {
+    "meta_title": "Mot de passe oublié ?",
+    "meta_description": "Saisissez votre e-mail et nous vous enverrons un lien pour le réinitialiser."
+  },
+  "ResetPassword": {
+    "meta_title": "Choisissez un nouveau mot de passe",
+    "meta_description": "Saisissez un nouveau mot de passe pour votre compte Bashly."
+  },
   "SocialLoginPlaceholder": {
     "continue_google": "Continuer avec Google",
     "continue_apple": "Continuer avec Apple",

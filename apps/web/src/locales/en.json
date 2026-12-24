@@ -463,6 +463,14 @@
     "or_continue_with": "Or continue with",
     "social_coming_soon_hint": "Apple sign-in coming soon."
   },
+  "ForgotPassword": {
+    "meta_title": "Forgot your password?",
+    "meta_description": "Enter your email and we'll send you a link to reset it."
+  },
+  "ResetPassword": {
+    "meta_title": "Choose a new password",
+    "meta_description": "Enter a new password for your Bashly account."
+  },
   "SocialLoginPlaceholder": {
     "continue_google": "Continue with Google",
     "continue_apple": "Continue with Apple",

@@ -30,6 +30,12 @@ export default withSentryConfig(
       // Spotify OAuth) while Next dev serves it as localhost.
       allowedDevOrigins: ['127.0.0.1'],
       reactStrictMode: true,
+      // Load the Resend SDK from node_modules at runtime instead of bundling it.
+      // Resend has an optional `import("@react-email/render")` that only runs when
+      // a `react` element is passed (we pass pre-rendered `html`). Bundling it makes
+      // Turbopack follow that import into any stale copy of the package left in
+      // Netlify's build cache, which then fails on `html-to-text`.
+      serverExternalPackages: ['resend'],
       async headers() {
         return [
           {
