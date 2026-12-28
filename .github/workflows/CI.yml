@@ -15,7 +15,7 @@ on:
 # sign-in cookie on the wrong origin.
 env:
   DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
-  BETTER_AUTH_SECRET: ci-build-placeholder-secret
+  BETTER_AUTH_SECRET: ci-placeholder-NOT-A-REAL-SECRET-for-builds-only-0123456789
   BETTER_AUTH_URL: http://localhost:3000
   NEXT_PUBLIC_APP_URL: http://localhost:3000
   GOOGLE_CLIENT_ID: ci-placeholder
