@@ -341,7 +341,7 @@
     "terms_of_service": "Conditions d'utilisation",
     "contact": "Contact",
     "privacy_policy": "Politique de confidentialité",
-    "footer_text": "© {year} Bashly. Fait avec ♥ pour les célébrations."
+    "footer_text": "© {year} Bashly, exploité par BizDots Media, LLC. Fait avec ♥ pour les célébrations."
   },
   "ProtectFallback": {
     "not_enough_permission": "Vous n'avez pas les permissions pour effectuer cette action"
@@ -831,7 +831,7 @@
     "title": "Conditions d'utilisation",
     "last_updated": "Dernière mise à jour : {date}",
     "s1_heading": "1. Acceptation des conditions",
-    "s1_p": "En accédant ou en utilisant Bashly (« le Service »), vous acceptez d'être lié par ces conditions d'utilisation (« Conditions »). Si vous n'acceptez pas ces Conditions, n'utilisez pas le Service.",
+    "s1_p": "Bashly (« le Service ») est exploité par BizDots Media, LLC, une société à responsabilité limitée de Floride (« Bashly », « nous », « notre » ou « nos »). En accédant au Service ou en l'utilisant, vous acceptez d'être lié par ces conditions d'utilisation (« Conditions »). Si vous n'acceptez pas ces Conditions, n'utilisez pas le Service.",
     "s2_heading": "2. Description du service",
     "s2_p": "Bashly fournit un logiciel de gestion d'événements permettant aux utilisateurs de créer des événements, gérer les RSVP, collecter des demandes de chansons et exporter des playlists vers des services de streaming. Le Service est fourni « tel quel » et peut être modifié ou interrompu à tout moment.",
     "s3_heading": "3. Inscription au compte",
@@ -877,7 +877,7 @@
     "title": "Politique de confidentialité",
     "last_updated": "Dernière mise à jour : {date}",
     "s1_heading": "1. Introduction",
-    "s1_p": "Bashly (« nous », « notre » ou « nos ») s'engage à protéger votre vie privée. Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre service de gestion d'événements.",
+    "s1_p": "Bashly est exploité par BizDots Media, LLC, une société à responsabilité limitée de Floride (« Bashly », « nous », « notre » ou « nos »). Nous nous engageons à protéger votre vie privée. Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre service de gestion d'événements.",
     "s2_heading": "2. Informations que nous collectons",
     "s2_you_heading": "Informations que vous fournissez",
     "s2_you_li1": "Informations de compte : Nom, adresse e-mail, mot de passe",

@@ -319,7 +319,7 @@
     "terms_of_service": "Terms of Service",
     "privacy_policy": "Privacy Policy",
     "contact": "Contact",
-    "footer_text": "© {year} Bashly. Made with ♥ for celebrations."
+    "footer_text": "© {year} Bashly, operated by BizDots Media, LLC. Made with ♥ for celebrations."
   },
   "TermsPage": {
     "meta_title": "Terms of Service",
@@ -327,7 +327,7 @@
     "title": "Terms of Service",
     "last_updated": "Last updated: {date}",
     "s1_heading": "1. Acceptance of Terms",
-    "s1_p": "By accessing or using Bashly (\"the Service\"), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, do not use the Service.",
+    "s1_p": "Bashly (\"the Service\") is operated by BizDots Media, LLC, a Florida limited liability company (\"Bashly,\" \"we,\" \"our,\" or \"us\"). By accessing or using the Service, you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, do not use the Service.",
     "s2_heading": "2. Description of Service",
     "s2_p": "Bashly provides event management software that allows users to create events, manage RSVPs, collect song requests, and export playlists to streaming services. The Service is provided \"as is\" and may be modified or discontinued at any time.",
     "s3_heading": "3. Account Registration",
@@ -373,7 +373,7 @@
     "title": "Privacy Policy",
     "last_updated": "Last updated: {date}",
     "s1_heading": "1. Introduction",
-    "s1_p": "Bashly (\"we,\" \"our,\" or \"us\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our event management service.",
+    "s1_p": "Bashly is operated by BizDots Media, LLC, a Florida limited liability company (\"Bashly,\" \"we,\" \"our,\" or \"us\"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our event management service.",
     "s2_heading": "2. Information We Collect",
     "s2_you_heading": "Information You Provide",
     "s2_you_li1": "Account Information: Name, email address, password",
