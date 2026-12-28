@@ -35,7 +35,7 @@ jobs:
   build:
     strategy:
       matrix:
-        # Node 22.13+ is required by Expo SDK 58, Vitest 5 and checkly 10.
+        # Node 22.13+ is required by Expo SDK 58 and Vitest 5.
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
         node-version: [22.x, 24.x]
 

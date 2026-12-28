@@ -23,7 +23,6 @@ Hosts create and manage events with guest RSVP, song request queues, gift regist
 | Music | Spotify Web API + iTunes Search |
 | Error tracking | Sentry |
 | Product analytics | PostHog |
-| Monitoring | Checkly |
 | i18n | next-intl 4 (en · es · fr) |
 | Testing | Vitest · Playwright · Storybook · axe-core |
 
