@@ -53,7 +53,8 @@ Managed with [Turborepo](https://turbo.build) and npm workspaces.
 
 ### Prerequisites
 
-- Node.js 22.13+ (Expo SDK 58's minimum; the web app alone runs on 20+)
+- **Node.js 24.15+ or 22.22+.** Some dev tools (jsdom 31, the ESLint JSDoc plugin) need these versions, and npm prints `EBADENGINE` warnings on older ones. CI runs Node 22 and 24. Check with `node -v`.
+- **npm 11.8** (`packageManager` in the root `package.json`). Node 24 includes npm 11. The lockfile is written by npm 11, so a different npm major version rewrites `package-lock.json` on every install. Check with `npm -v`.
 - A [Neon](https://neon.tech) PostgreSQL database
 - A [Stripe](https://stripe.com) account
 - A [Resend](https://resend.com) account
@@ -64,29 +65,73 @@ Managed with [Turborepo](https://turbo.build) and npm workspaces.
 ### Install and run
 
 ```bash
-# From the repo root
+# 1. From the repo root: install every workspace's dependencies
 npm install
 
-# Copy the example env file and fill in your values
+# 2. Copy the example env file and fill in your values (keep secrets in .env.local only)
 cp apps/web/.env apps/web/.env.local
 
-# Push the database schema
-npm run db:migrate --filter=@saas/web
-
-# Start all dev servers
-npm run dev
+# 3. Apply the database migrations (runs in apps/web)
+npm run db:migrate -w @saas/web
 ```
 
-- **Web:** http://127.0.0.1:3000
-- **Mobile:** Expo dev client — press `i` for iOS Simulator, `a` for Android Emulator
+Then start the apps. Use one terminal each, so Expo's QR code and prompts stay readable:
+
+```bash
+# Terminal 1: web app
+cd apps/web
+npm run dev                # http://127.0.0.1:3000
+
+# Terminal 2: mobile app (optional)
+cd apps/mobile
+npx expo start             # scan the QR code with Expo Go, or press i / a for a simulator
+```
+
+`npm run dev` from the repo root starts both apps at once through Turborepo, but their output is mixed together.
+
+To run the mobile app on a real phone with Expo Go:
+- Point it at your Mac: create `apps/mobile/.env.local` containing `EXPO_PUBLIC_API_URL=http://<your-mac-ip>:3000`. Get the IP with `ipconfig getifaddr en0`.
+- Put the phone and the Mac on the same Wi-Fi network.
+- Sign in to the same Expo account on both sides: `npx expo login` on the Mac, and in Expo Go on the phone.
+- If the phone can't connect, use `npx expo start --tunnel`.
 
 > **Use `127.0.0.1`, not `localhost`.** Next.js prints `http://localhost:3000` on startup, and both addresses work, but Spotify OAuth only accepts loopback IP redirect URIs and the auth cookies are issued for `BETTER_AUTH_URL`. Opening the app on `localhost` can leave you signed out or break the Spotify connect flow. `127.0.0.1` is allowed as a dev origin in `next.config.mjs` (`allowedDevOrigins`).
+
+### Where to run commands
+
+Each app has its own scripts in its own `package.json`. Run a script from that app's folder, or from the repo root with `-w <workspace>`:
+
+```bash
+cd apps/web && npm run storybook          # from the app folder
+npm run storybook -w @saas/web            # the same, from the repo root
+```
+
+Running `npm run storybook` from the repo root fails with `Missing script`. The root `package.json` only has the Turborepo scripts that cover every workspace.
+
+| Task | Where | Command |
+|---|---|---|
+| Install dependencies | repo root | `npm install` |
+| Web dev server | `apps/web` | `npm run dev` |
+| Mobile dev server | `apps/mobile` | `npx expo start` |
+| Build, lint and type-check everything | repo root | `npm run build` · `npm run lint` · `npm run check-types` |
+| Unit and component tests | `apps/web` | `npm test` (add `-- --coverage` for a report) |
+| Storybook | `apps/web` | `npm run storybook` |
+| Story tests | `apps/web` | `npm run test:storybook` |
+| E2E and accessibility tests | `apps/web` | `npm run test:e2e` · `npm run test:a11y` |
+| Database migrations | `apps/web` | `npm run db:generate` · `npm run db:migrate` |
+| Commit | repo root | `npm run commit` |
+
+Workspace names: `@saas/web`, `@saas/mobile`, `@saas/api-client`, `@saas/types`, `@saas/utils`, `@saas/validators`, `@saas/tailwind-config`.
 
 ---
 
 ## Environment variables
 
-All variables live in `apps/web/.env.local` for local development. They are validated at startup in `apps/web/src/libs/Env.ts`, so the app will not start if a required key is missing.
+All web variables live in `apps/web/.env.local` for local development. That file is git-ignored; keep real keys there and never in `apps/web/.env`, which is committed and only holds placeholders. They are validated at startup in `apps/web/src/libs/Env.ts`, so the app will not start if a required key is missing. The mobile app's only variable is `EXPO_PUBLIC_API_URL`, in `apps/mobile/.env.local`; see "Install and run".
+
+Next.js skips `.env.local` when `NODE_ENV` is `test`. `apps/web/vitest.config.mts` loads the `.env` files itself, so Vitest and the story tests still see your local values.
+
+In production and in Netlify deploy previews, the variables come from Netlify (see "Deployment" below), not from these files.
 
 **Required:**
 
@@ -122,7 +167,7 @@ All variables live in `apps/web/.env.local` for local development. They are vali
 | `NEXT_PUBLIC_POSTHOG_HOST` | PostHog host (defaults to `https://us.i.posthog.com`) |
 | `LOGTAIL_SOURCE_TOKEN` | Better Stack (Logtail) source token for server logs |
 
-For CI and E2E tests, also set:
+For E2E and accessibility tests (in `.env.local` locally; GitHub secrets in CI), also set:
 
 | Variable | Description |
 |---|---|
@@ -199,9 +244,12 @@ src/app/[locale]/
 
 ### Scripts
 
+Run these from `apps/web`, or from the repo root with `-w @saas/web` (for example `npm run storybook -w @saas/web`).
+
 ```bash
 # Development
 npm run dev              # Next.js dev server (open http://127.0.0.1:3000)
+npm run start            # Serve a production build (after npm run build)
 
 # Build
 npm run build            # Production build
@@ -218,6 +266,7 @@ npm run db:studio:prod   # Open Drizzle Studio (production)
 npm run test             # Vitest unit and component tests
 npm run test:e2e         # All Playwright E2E tests
 npm run test:e2e:create-event  # Event creation E2E only
+npm run test:e2e:guest-rsvp    # Guest RSVP E2E only
 npm run test:a11y        # WCAG 2.1 AA accessibility tests (all pages)
 npm run test:a11y:public      # Public pages only
 npm run test:a11y:dashboard   # Authenticated dashboard pages only
@@ -231,7 +280,7 @@ npm run test:storybook   # Story tests in headless Chromium (Vitest)
 # Code quality
 npm run lint             # ESLint
 npm run lint:fix         # ESLint with auto-fix
-npm run check-types      # TypeScript type check
+npm run check-types      # Route types (next typegen) + TypeScript type check
 ```
 
 ### Next.js 16 conventions
@@ -272,13 +321,18 @@ app/
 
 ### Scripts
 
+Run these from `apps/mobile`, or from the repo root with `-w @saas/mobile`.
+
 ```bash
-npm run dev       # Expo dev server
-npm run ios       # Run on iOS Simulator
-npm run android   # Run on Android Emulator
-npm run lint      # ESLint
+npm run dev          # Expo dev server (same as npx expo start)
+npm run ios          # Expo dev server, opening the iOS Simulator
+npm run android      # Expo dev server, opening the Android Emulator
+npm run web          # Expo dev server for the browser
+npm run lint         # ESLint
 npm run check-types  # TypeScript type check
 ```
+
+Expo Go shows its own icon, so the app icon (`assets/icon.png`, plus the Android adaptive icon) only appears in development and store builds.
 
 ESLint uses the same `@antfu/eslint-config` preset and import sorting as the web app, plus Expo's rules from `eslint-plugin-expo` (`apps/mobile/eslint.config.mjs`). CI lints both apps.
 
@@ -306,8 +360,8 @@ Schema is split into two files:
 After changing `Schema.ts`:
 
 ```bash
-npm run db:generate --filter=@saas/web
-npm run db:migrate --filter=@saas/web
+npm run db:generate -w @saas/web    # writes a migration file to apps/web/migrations
+npm run db:migrate -w @saas/web     # applies it to the database in apps/web/.env.local
 ```
 
 ---
@@ -336,14 +390,21 @@ Guest RSVP and song request endpoints are unauthenticated — they use the event
 
 ## Testing
 
+All test commands below run from `apps/web`. From the repo root, add `-w @saas/web`, for example `npm run test -w @saas/web`.
+
 ### Unit tests (Vitest)
 
 ```bash
-npm run test -w @saas/web                 # All unit tests
-npm run test -w @saas/web -- --coverage   # With coverage (apps/web/coverage)
+npm run test                              # Unit and component tests
+npm run test -- --coverage                # With coverage (apps/web/coverage)
 ```
 
-Vitest 5 runs two projects (see `apps/web/vitest.config.mts`): `unit` runs `*.test.ts` files in Node, and `ui` runs `*.test.tsx` files and hook tests in jsdom.
+`apps/web/vitest.config.mts` defines three Vitest 5 projects:
+- `unit` runs `*.test.ts` files in Node.
+- `ui` runs `*.test.tsx` files and hook tests in jsdom.
+- `storybook` renders the stories in a browser (see below).
+
+`npm run test` runs only `unit` and `ui`, so it doesn't need a browser.
 
 ### E2E tests (Playwright)
 
@@ -366,10 +427,18 @@ npm run test:a11y:dashboard               # Authenticated dashboard pages
 
 ### Component tests (Storybook)
 
+Storybook 11 uses the `@storybook/nextjs-vite` framework (config in `apps/web/.storybook/`). Stories are `src/**/*.stories.tsx` files.
+
 ```bash
-npm run storybook                         # Dev server
+npm run storybook                         # Dev server at http://localhost:6006
+npm run storybook:build                   # Static build in apps/web/storybook-static
 npm run test:storybook                    # Render every story in headless Chromium (Vitest)
 ```
+
+- **How the tests run:** `test:storybook` runs the `storybook` Vitest project through `@storybook/addon-vitest`. A story fails if it throws while rendering or if its `play` function fails. It replaces `@storybook/test-runner`, which Storybook 11 removed.
+- **First run:** it needs Playwright's Chromium. If it reports a missing browser, run `npx playwright install chromium` once.
+- **In the editor:** the Vitest extension (VS Code or Cursor) lists the three projects. After `npm install` changes packages, use **Developer: Reload Window**.
+- **About the `.mdx` notice:** "No story files found for the specified pattern: src/**/*.mdx" is only a notice, because there are no `.mdx` docs pages yet.
 
 ---
 
@@ -396,12 +465,30 @@ Required GitHub secrets:
 | `CROWDIN_PROJECT_ID` | i18n sync |
 | `CROWDIN_PERSONAL_TOKEN` | i18n sync |
 
+CI sets placeholder values for the app's other environment variables, so builds and tests don't need real keys.
+
+---
+
+## Deployment (Netlify)
+
+The web app is deployed on Netlify (site `bashly-web`, base directory `apps/web`, see `netlify.toml`). The mobile app is built with EAS, not Netlify.
+
+- **Production:** every merge to `main` deploys https://bashly.app.
+- **Deploy previews:** every pull request gets one. Pull requests from forks wait for approval before they build.
+- **Environment variables:**
+  - They're set in Netlify (Project configuration → Environment variables), not in the repo.
+  - Keys and passwords are marked **secret**. Netlify then scans every build and fails it if a secret's value appears in the code or the build output.
+  - Deploy previews and branch deploys use the Neon `preview` database branch, not production.
+- **If a build fails with "Module not found"** for a package under the root `node_modules`, Netlify's build cache may hold a stale copy. Use **Retry → Retry without cache**.
+
 ---
 
 ## Dependency notes
 
 - **One React version for the whole repo.** npm workspaces hoist a single copy of React, so `react` and `react-dom` are pinned to the same exact version in `apps/web` and `apps/mobile` (currently `19.3.0`, the version Expo SDK 58 requires). When upgrading Expo, update React in both apps together; a mismatch puts two copies of React in the tree and breaks hooks in tests and Next's fallback pages.
 - **Expo SDK versions.** Use `npx expo install <package>` for any React Native or Expo dependency so versions match the SDK, and run `npx expo-doctor` after upgrades. Expo Go from the app stores supports one SDK at a time, so after Expo Go moves to a newer SDK, use a development build (`npx expo run:ios` / `run:android`) or upgrade the SDK.
+- **npm 11 lockfile.** `package-lock.json` is written by npm 11.8. If it changes after a plain `npm install`, check `npm -v` first. npm 10, which CI's Node 22 job uses, can still install from it.
+- **Generated files.** `apps/web/next-env.d.ts` is regenerated by `next dev`, `next build` and `next typegen`, so it's git-ignored. `apps/web/AGENTS.md`, written by `next dev`, is committed.
 - **Security checks.** Run `npm audit` from the repo root before releases. Upgrade the web app's runtime dependencies (`next`, `better-auth`, `drizzle-orm`, `sharp`, `@sentry/nextjs`) promptly when advisories are published.
 
 ---
