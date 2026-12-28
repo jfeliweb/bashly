@@ -319,7 +319,7 @@
     "terms_of_service": "Terms of Service",
     "privacy_policy": "Privacy Policy",
     "contact": "Contact",
-    "footer_text": "© {year} Bashly. Made with ♥ for celebrations."
+    "footer_text": "© {year} Bashly, operado por BizDots Media, LLC. Hecho con ♥ para celebraciones."
   },
   "TermsPage": {
     "meta_title": "Términos de Servicio",
@@ -327,7 +327,7 @@
     "title": "Términos de Servicio",
     "last_updated": "Última actualización: {date}",
     "s1_heading": "1. Aceptación de los Términos",
-    "s1_p": "Al acceder o utilizar Bashly (\"el Servicio\"), aceptas quedar obligado por estos Términos de Servicio (\"Términos\"). Si no estás de acuerdo con estos Términos, no utilices el Servicio.",
+    "s1_p": "Bashly (\"el Servicio\") es operado por BizDots Media, LLC, una sociedad de responsabilidad limitada de Florida (\"Bashly\", \"nosotros\", \"nuestro\" o \"nos\"). Al acceder o utilizar el Servicio, aceptas quedar obligado por estos Términos de Servicio (\"Términos\"). Si no estás de acuerdo con estos Términos, no utilices el Servicio.",
     "s2_heading": "2. Descripción del Servicio",
     "s2_p": "Bashly proporciona software de gestión de eventos que permite a los usuarios crear eventos, gestionar RSVPs, recopilar peticiones de canciones y exportar listas de reproducción a servicios de streaming. El Servicio se proporciona \"tal cual\" y puede ser modificado o discontinuado en cualquier momento.",
     "s3_heading": "3. Registro de Cuenta",
@@ -373,7 +373,7 @@
     "title": "Política de Privacidad",
     "last_updated": "Última actualización: {date}",
     "s1_heading": "1. Introducción",
-    "s1_p": "Bashly (\"nosotros\", \"nuestro\" o \"nos\") está comprometido con la protección de tu privacidad. Esta Política de Privacidad explica cómo recopilamos, usamos, divulgamos y protegemos tu información cuando utilizas nuestro servicio de gestión de eventos.",
+    "s1_p": "Bashly es operado por BizDots Media, LLC, una sociedad de responsabilidad limitada de Florida (\"Bashly\", \"nosotros\", \"nuestro\" o \"nos\"). Estamos comprometidos con la protección de tu privacidad. Esta Política de Privacidad explica cómo recopilamos, usamos, divulgamos y protegemos tu información cuando utilizas nuestro servicio de gestión de eventos.",
     "s2_heading": "2. Información que Recopilamos",
     "s2_you_heading": "Información que Proporcionas",
     "s2_you_li1": "Información de cuenta: Nombre, correo electrónico, contraseña",
