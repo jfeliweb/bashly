@@ -215,7 +215,7 @@ npm run db:studio        # Open Drizzle Studio (local)
 npm run db:studio:prod   # Open Drizzle Studio (production)
 
 # Testing
-npm run test             # Vitest unit tests
+npm run test             # Vitest unit and component tests
 npm run test:e2e         # All Playwright E2E tests
 npm run test:e2e:create-event  # Event creation E2E only
 npm run test:a11y        # WCAG 2.1 AA accessibility tests (all pages)
@@ -226,6 +226,7 @@ npm run test:guest       # Guest page smoke check
 # Storybook
 npm run storybook        # Storybook dev server (http://localhost:6006)
 npm run storybook:build  # Build static Storybook
+npm run test:storybook   # Story tests in headless Chromium (Vitest)
 
 # Code quality
 npm run lint             # ESLint
@@ -367,7 +368,7 @@ npm run test:a11y:dashboard               # Authenticated dashboard pages
 
 ```bash
 npm run storybook                         # Dev server
-npm run test-storybook:ci                 # Headless CI run
+npm run test:storybook                    # Render every story in headless Chromium (Vitest)
 ```
 
 ---
