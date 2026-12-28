@@ -17,6 +17,7 @@ import {
   promoCodeTable,
 } from '@/models/Schema';
 import { PLAN_ID, PlanConfig } from '@/utils/AppConfig';
+import { isLiveStripeOnPreview } from '@/utils/previewEnv';
 
 const CELEBRATION_PRICE_CENTS = (PlanConfig[PLAN_ID.CELEBRATION].price ?? 29) * 100;
 
@@ -91,6 +92,13 @@ export async function POST(req: NextRequest) {
     if (!priceId || !Env.STRIPE_SECRET_KEY) {
       return NextResponse.json(
         { error: 'Stripe is not configured' },
+        { status: 503 },
+      );
+    }
+
+    if (isLiveStripeOnPreview(Env.STRIPE_SECRET_KEY)) {
+      return NextResponse.json(
+        { error: 'Payments are turned off on preview sites' },
         { status: 503 },
       );
     }
