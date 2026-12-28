@@ -38,7 +38,7 @@
     "intro_strong": "Bashly nació de una simple observación:",
     "intro_rest": "planificar eventos memorables no debería requerir hojas de cálculo, seguir RSVPs por mensaje y discutir la playlist.",
     "paragraph_2": "Construimos Bashly para anfitriones que quieren enfocarse en lo que importa — celebrar con las personas que aman. Ya sea un Sweet 16, una fiesta de graduación o una reunión familiar, cada evento merece una experiencia de planificación fluida.",
-    "paragraph_3": "Hoy, miles de anfitriones usan Bashly para gestionar RSVPs, recoger solicitudes de canciones por código QR y exportar playlists perfectamente curadas a Spotify. Sin apps que descargar. Sin configuración complicada. Solo planificación de eventos sin esfuerzo.",
+    "paragraph_3": "Con Bashly puedes gestionar RSVPs, recoger solicitudes de canciones por código QR y exportar playlists perfectamente curadas a Spotify. Sin apps que descargar. Sin configuración complicada. Solo planificación de eventos sin esfuerzo.",
     "mission_heading": "Nuestra misión",
     "mission_text": "Hacer que cada celebración sea inolvidable dando a los anfitriones las herramientas que necesitan para planificar con confianza y a los invitados la libertad de participar sin barreras.",
     "why_heading": "¿Por qué Bashly?",
@@ -277,7 +277,7 @@
   "CTA": {
     "title": "¿Listo para planear tu fiesta?",
     "description": "Create your first event free. No credit card required.",
-    "section_description": "Miles de anfitriones confían en Bashly. Empieza gratis — sin tarjeta de crédito.",
+    "section_description": "Crea la página de tu evento, comparte un enlace o código QR y deja que tus invitados confirmen desde el teléfono. Empieza gratis — sin tarjeta de crédito.",
     "button_text": "Empezar gratis"
   },
   "HowItWorks": {
@@ -351,8 +351,8 @@
     "s5_third_text": "Los datos de canciones son proporcionados por servicios de terceros (iTunes, Spotify). No somos responsables de la exactitud o disponibilidad del contenido de terceros.",
     "s6_heading": "6. Privacidad",
     "s6_p": "Tu uso del Servicio está sujeto a nuestra <link>Política de Privacidad</link>, que explica cómo recopilamos, usamos y protegemos tu información personal.",
-    "s7_heading": "7. Términos de Pago (Fase Beta)",
-    "s7_p": "Durante la fase beta, todas las funciones se proporcionan de forma gratuita. Cuando se introduzcan planes de pago, te notificaremos con antelación y proporcionaremos información clara de precios. No se te cobrará sin tu consentimiento explícito.",
+    "s7_heading": "7. Términos de Pago",
+    "s7_p": "Bashly tiene un plan gratuito. Algunas funciones requieren una mejora de pago, como un pago único para desbloquear más funciones en un solo evento. Siempre te mostramos el precio antes de pagar y no se te cobrará sin tu consentimiento explícito. Stripe procesa los pagos. Si no estás satisfecho con una compra, contáctanos en un plazo de 30 días para obtener un reembolso completo.",
     "s8_heading": "8. Terminación",
     "s8_p": "Nos reservamos el derecho de suspender o terminar tu cuenta en cualquier momento si violas estos Términos. Puedes cerrar tu cuenta en cualquier momento contactándonos en <email>hello@bashly.app</email>.",
     "s9_heading": "9. Exención de Garantías",

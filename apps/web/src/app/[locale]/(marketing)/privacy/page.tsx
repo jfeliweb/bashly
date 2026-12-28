@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { BaseTemplate } from '@/templates/BaseTemplate';
+import { formatLegalDate } from '@/utils/legalDates';
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
@@ -19,13 +20,10 @@ export async function generateMetadata(props: {
 export default async function PrivacyPage(props: {
   params: Promise<{ locale: string }>;
 }) {
-  setRequestLocale((await props.params).locale);
+  const { locale } = await props.params;
+  setRequestLocale(locale);
   const t = await getTranslations('PrivacyPage');
-  const lastUpdated = new Date().toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const lastUpdated = formatLegalDate('privacy', locale);
 
   return (
     <BaseTemplate>
