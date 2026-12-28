@@ -3,7 +3,6 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from '@sentry/nextjs';
-import * as Spotlight from '@spotlightjs/spotlight';
 
 import { sentryDataCollection } from './libs/sentryDataCollection';
 
@@ -18,7 +17,7 @@ Sentry.init({
   dataCollection: sentryDataCollection,
 
   // Send events through our own route (src/app/monitoring/route.ts) so ad-blockers don't drop them.
-  // Off in development, where events go straight to Sentry (and Spotlight).
+  // Off in development, where events go straight to Sentry.
   ...(process.env.NODE_ENV === 'production' && { tunnel: '/monitoring' }),
 
   // Setting this option to true will print useful information to the console while you're setting up Sentry.
@@ -39,10 +38,6 @@ Sentry.init({
     }),
   ],
 });
-
-if (process.env.NODE_ENV === 'development') {
-  Spotlight.init();
-}
 
 // Instruments client-side navigations for Sentry performance tracing.
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

@@ -201,8 +201,7 @@ src/app/[locale]/
 
 ```bash
 # Development
-npm run dev              # Next.js + Spotlight dev servers
-npm run dev:next         # Next.js only (open http://127.0.0.1:3000)
+npm run dev              # Next.js dev server (open http://127.0.0.1:3000)
 
 # Build
 npm run build            # Production build
