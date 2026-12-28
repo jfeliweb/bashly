@@ -479,6 +479,8 @@ The web app is deployed on Netlify (site `bashly-web`, base directory `apps/web`
   - They're set in Netlify (Project configuration → Environment variables), not in the repo.
   - Keys and passwords are marked **secret**. Netlify then scans every build and fails it if a secret's value appears in the code or the build output.
   - Deploy previews and branch deploys use the Neon `preview` database branch, not production.
+  - They also use their own address for sign-in, links and QR codes (`src/utils/previewEnv.ts`). Sign in with email and password there: Google and Spotify only accept the addresses registered with them.
+  - Checkout is turned off on a preview that has live Stripe keys.
 - **If a build fails with "Module not found"** for a package under the root `node_modules`, Netlify's build cache may hold a stale copy. Use **Retry → Retry without cache**.
 
 ---

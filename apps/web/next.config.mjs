@@ -7,6 +7,11 @@ import withNextIntl from 'next-intl/plugin';
 
 const jiti = createJiti(fileURLToPath(import.meta.url));
 
+// Deploy previews use their own address instead of https://bashly.app. Set before Env is
+// loaded, so it validates the values the build will use.
+const previewEnv = jiti('./src/utils/previewEnv').getPreviewEnv(process.env);
+Object.assign(process.env, previewEnv);
+
 jiti('./src/libs/Env');
 
 const withNextIntlConfig = withNextIntl('./src/libs/i18n.ts');
@@ -30,6 +35,8 @@ export default withSentryConfig(
       // Spotify OAuth) while Next dev serves it as localhost.
       allowedDevOrigins: ['127.0.0.1'],
       reactStrictMode: true,
+      // Empty in production and locally.
+      env: previewEnv,
       // Load the Resend SDK from node_modules at runtime instead of bundling it.
       // Resend has an optional `import("@react-email/render")` that only runs when
       // a `react` element is passed (we pass pre-rendered `html`). Bundling it makes
