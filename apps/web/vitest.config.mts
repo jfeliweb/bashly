@@ -9,6 +9,14 @@ import { defineConfig } from 'vitest/config';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// The Storybook plugin loads next.config.mjs, which validates the environment
+// (src/libs/Env.ts). Next.js skips `.env.local` when NODE_ENV is "test", as it is
+// under Vitest, so load the `.env` files here the way `next dev` would. Variables
+// that are already set (CI's placeholders, your shell) are left alone.
+for (const [key, value] of Object.entries(loadEnv('', process.cwd(), ''))) {
+  process.env[key] ??= value;
+}
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
