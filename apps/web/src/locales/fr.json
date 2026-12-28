@@ -38,7 +38,7 @@
     "intro_strong": "Bashly est né d'une observation simple :",
     "intro_rest": "planifier des événements mémorables ne devrait pas nécessiter de jongler avec des tableurs, de suivre les RSVP par SMS, et de se disputer sur la playlist.",
     "paragraph_2": "Nous avons créé Bashly pour les organisateurs qui veulent se concentrer sur l'essentiel — célébrer avec ceux qu'ils aiment. Que ce soit un Sweet 16, une fête de fin d'études ou une réunion de famille, chaque événement mérite une expérience de planification fluide.",
-    "paragraph_3": "Aujourd'hui, des milliers d'organisateurs utilisent Bashly pour gérer les RSVP, collecter les demandes de chansons via QR code et exporter des playlists parfaitement élaborées vers Spotify. Sans application à télécharger. Sans configuration compliquée.",
+    "paragraph_3": "Avec Bashly, vous pouvez gérer les RSVP, collecter les demandes de chansons via QR code et exporter des playlists parfaitement élaborées vers Spotify. Sans application à télécharger. Sans configuration compliquée.",
     "mission_heading": "Notre mission",
     "mission_text": "Rendre chaque célébration inoubliable en donnant aux organisateurs les outils pour planifier avec confiance et aux invités la liberté de participer sans barrières.",
     "why_heading": "Pourquoi Bashly ?",
@@ -327,7 +327,7 @@
   "CTA": {
     "title": "Prêt à organiser votre fête ?",
     "description": "Créez votre premier événement gratuitement. Aucune carte bancaire requise.",
-    "section_description": "Rejoignez des milliers d'organisateurs qui font confiance à Bashly pour leurs célébrations. Commencez gratuitement — aucune carte bancaire requise.",
+    "section_description": "Créez la page de votre événement, partagez un lien ou un QR code et laissez vos invités répondre depuis leur téléphone. Commencez gratuitement — aucune carte bancaire requise.",
     "button_text": "Commencer gratuitement"
   },
   "Footer": {
@@ -855,8 +855,8 @@
     "s5_third_text": "Les données musicales sont fournies par des services tiers (iTunes, Spotify). Nous ne sommes pas responsables de l'exactitude ou de la disponibilité du contenu tiers.",
     "s6_heading": "6. Confidentialité",
     "s6_p": "Votre utilisation du Service est soumise à notre <link>Politique de confidentialité</link>, qui explique comment nous collectons, utilisons et protégeons vos informations personnelles.",
-    "s7_heading": "7. Conditions de paiement (phase bêta)",
-    "s7_p": "Pendant la phase bêta, toutes les fonctionnalités sont fournies gratuitement. Lorsque des plans payants seront introduits, nous vous en informerons à l'avance et fournirons des informations tarifaires claires. Vous ne serez pas facturé sans votre consentement explicite.",
+    "s7_heading": "7. Conditions de paiement",
+    "s7_p": "Bashly propose un plan gratuit. Certaines fonctionnalités nécessitent une mise à niveau payante, par exemple un paiement unique pour débloquer davantage de fonctionnalités pour un seul événement. Nous affichons toujours le prix avant le paiement et vous ne serez pas facturé sans votre consentement explicite. Les paiements sont traités par Stripe. Si un achat ne vous satisfait pas, contactez-nous dans les 30 jours pour obtenir un remboursement intégral.",
     "s8_heading": "8. Résiliation",
     "s8_p": "Nous nous réservons le droit de suspendre ou de résilier votre compte à tout moment si vous enfreignez ces Conditions. Vous pouvez fermer votre compte à tout moment en nous contactant à <email>hello@bashly.app</email>.",
     "s9_heading": "9. Exclusion de garanties",
