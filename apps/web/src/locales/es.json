@@ -859,7 +859,10 @@
     "qr_code_heading": "Código QR e Invitaciones",
     "guest_page_url_label": "Enlace de la página del evento",
     "download_png": "Descargar código QR en PNG",
-    "download_svg": "Descargar código QR en SVG"
+    "download_svg": "Descargar código QR en SVG",
+    "qr_code_loading": "Cargando código QR",
+    "qr_code_alt": "Código QR de {slug}",
+    "qr_code_error": "No pudimos cargar el código QR. Actualiza la página para intentarlo de nuevo."
   },
   "Streaming": {
     "connect_button_label": "Connect Spotify",
