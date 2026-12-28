@@ -113,7 +113,7 @@ jobs:
 
       - name: Run storybook tests
         if: env.RUN_STORYBOOK == 'true'
-        run: npm run test-storybook:ci
+        run: npm run test:storybook
         working-directory: apps/web
 
       # The a11y and E2E suites report failures without failing the job until the
