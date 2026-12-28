@@ -788,7 +788,14 @@
     "delete_event_cancel": "Annuler",
     "delete_event_confirm": "Supprimer l'événement",
     "delete_event_deleting": "Suppression…",
-    "delete_event_error": "Nous n'avons pas pu supprimer cet événement. Veuillez réessayer."
+    "delete_event_error": "Nous n'avons pas pu supprimer cet événement. Veuillez réessayer.",
+    "qr_code_heading": "QR code et invitations",
+    "guest_page_url_label": "Lien de la page invités",
+    "download_png": "Télécharger le QR code en PNG",
+    "download_svg": "Télécharger le QR code en SVG",
+    "qr_code_loading": "Chargement du QR code",
+    "qr_code_alt": "QR code pour {slug}",
+    "qr_code_error": "Nous n'avons pas pu charger le QR code. Actualisez la page pour réessayer."
   },
   "RsvpModal": {
     "heading": "RSVP pour {title}",

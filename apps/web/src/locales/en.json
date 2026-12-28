@@ -846,7 +846,10 @@
     "qr_code_heading": "QR Code & Invites",
     "guest_page_url_label": "Guest page link",
     "download_png": "Download QR code as PNG",
-    "download_svg": "Download QR code as SVG"
+    "download_svg": "Download QR code as SVG",
+    "qr_code_loading": "Loading QR code",
+    "qr_code_alt": "QR code for {slug}",
+    "qr_code_error": "We couldn't load the QR code. Refresh the page to try again."
   },
   "Streaming": {
     "connect_button_label": "Connect Spotify",
